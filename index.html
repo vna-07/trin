@@ -1,220 +1,387 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
+  <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#140f1d">
-  <meta name="description" content="A little birthday universe, made with love for Trinity.">
-  <title>For Trinity, with love ♡</title>
+  <meta name="theme-color" content="#140F1D">
+  <meta name="color-scheme" content="dark light">
+  <meta name="description" content="A little midnight, made with love for Trinity's birthday · 08 December 2026.">
+  <title>For Trinity, with love · 08.12.2026</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Allura&family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Allura&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
-<body class="locked">
-  <div class="grain"></div>
-  <div class="ambient ambient-one"></div>
-  <div class="ambient ambient-two"></div>
+<body class="night is-locked">
 
-  <section class="gate" id="gate">
-    <div class="gate-card">
-      <p class="eyebrow">A LITTLE SOMETHING, JUST FOR YOU</p>
-      <div class="star">✧</div>
-      <p class="script">a moment made especially for you</p>
-      <h1>Hey, are<br><em>you Trinity?</em></h1>
-      <p class="gate-copy">Someone has prepared a little something for you. Shall we open it?</p>
-      <button class="primary" id="yesEnter">Yes, that's me ♡</button>
-      <button class="quiet" id="quietEnter">I'll just have a look</button>
-      <p class="gate-foot">A PERSONAL LITTLE ARCHIVE · 08 DECEMBER 2026</p>
+  <!-- Thin-stroke icon sprite -->
+  <svg class="sprite" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8.5 5.5v13M15.5 5.5v13"/></symbol>
+    <symbol id="i-next" viewBox="0 0 24 24"><path d="M6 6l9 6-9 6zM18 6v12"/></symbol>
+    <symbol id="i-prev" viewBox="0 0 24 24"><path d="M18 6l-9 6 9 6zM6 6v12"/></symbol>
+    <symbol id="i-shuffle" viewBox="0 0 24 24"><path d="M3 7h3.5c4 0 6 10 10 10H21M3 17h3.5c1.6 0 2.8-1.4 3.8-3.2M13.7 10.2C14.7 8.4 15.9 7 17.5 7H21M18.5 4.5 21 7l-2.5 2.5M18.5 14.5 21 17l-2.5 2.5"/></symbol>
+    <symbol id="i-list" viewBox="0 0 24 24"><path d="M4 7h11M4 12h11M4 17h7M18 15.5V6l3 1"/><circle cx="16.5" cy="16.5" r="1.8"/></symbol>
+    <symbol id="i-chev" viewBox="0 0 24 24"><path d="M6 15l6-6 6 6"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.4a4.3 4.3 0 0 1 7.5 2.4C19.5 15.4 12 20 12 20z"/></symbol>
+    <symbol id="i-sound" viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4zM15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/></symbol>
+    <symbol id="i-mute" viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4zM16 9.5l5 5M21 9.5l-5 5"/></symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 2.5c.6 4.9 2.6 6.9 9.5 9.5-6.9 2.6-8.9 4.6-9.5 9.5-.6-4.9-2.6-6.9-9.5-9.5 6.9-2.6 8.9-4.6 9.5-9.5z"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6"/></symbol>
+    <symbol id="i-left" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
+    <symbol id="i-right" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
+    <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7"/></symbol>
+    <symbol id="i-paw" viewBox="0 0 24 24"><ellipse cx="12" cy="15.5" rx="4.5" ry="3.8"/><circle cx="6" cy="10" r="1.8"/><circle cx="9.5" cy="6.5" r="1.8"/><circle cx="14.5" cy="6.5" r="1.8"/><circle cx="18" cy="10" r="1.8"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M19.5 14.5A8 8 0 0 1 9.5 4.5a8 8 0 1 0 10 10z"/></symbol>
+  </svg>
+
+  <!-- Ambient layers -->
+  <div class="grain" aria-hidden="true"></div>
+  <div class="mist" aria-hidden="true"><span class="mist-a"></span><span class="mist-b"></span><span class="mist-c"></span></div>
+  <div class="motes" id="motes" aria-hidden="true"></div>
+  <div class="progress-bar" aria-hidden="true"><span id="progress"></span></div>
+  <canvas class="confetti" id="confetti" aria-hidden="true"></canvas>
+
+  <!-- ============ PHASE 1 · THE MIDNIGHT GATE ============ -->
+  <section class="gate" id="gate" aria-label="Birthday entrance">
+    <div class="gate-orbit orbit-1" aria-hidden="true"></div>
+    <div class="gate-orbit orbit-2" aria-hidden="true"></div>
+    <div class="gate-moon" aria-hidden="true"><svg><use href="#i-moon"/></svg></div>
+
+    <div class="gate-card glass" id="gateCard">
+      <p class="eyebrow">A little something, just for you</p>
+      <div class="gate-mark" aria-hidden="true"><svg><use href="#i-spark"/></svg></div>
+      <p class="script gate-script">a midnight, made for you</p>
+      <h1 class="gate-title">Hey, are<br><em>you Trinity?</em></h1>
+      <p class="gate-copy">Someone has been keeping a little secret for you.<br>Shall we open it?</p>
+      <button class="btn btn-primary" id="yesBtn" type="button">Yes, that's me <span class="btn-heart">♡</span></button>
+      <p class="gate-foot">08 · 12 · 2026 &nbsp;·&nbsp; WITH LOVE FROM AYANDA</p>
     </div>
 
-    <button class="preview-trigger" id="previewTrigger" aria-label="Preview access">✧</button>
-    <div class="preview-panel" id="previewPanel" hidden>
-      <p class="eyebrow">A LITTLE EARLY?</p>
-      <input id="previewCode" inputmode="numeric" maxlength="4" placeholder="PREVIEW CODE">
-      <button class="primary" id="previewUnlock">Unlock preview</button>
-      <small id="previewError"></small>
-    </div>
-
-    <div class="countdown-card">
-      <p class="eyebrow">UNTIL YOUR SPECIAL DAY</p>
-      <div class="countdown">
-        <div><strong id="days">00</strong><span>DAYS</span></div>
-        <i>:</i>
-        <div><strong id="hours">00</strong><span>HOURS</span></div>
-        <i>:</i>
-        <div><strong id="minutes">00</strong><span>MINUTES</span></div>
-        <i>:</i>
-        <div><strong id="seconds">00</strong><span>SECONDS</span></div>
+    <div class="countdown-card glass" id="countdownCard" hidden>
+      <p class="eyebrow">The countdown to Trinity</p>
+      <p class="script countdown-script">almost midnight&hellip;</p>
+      <div class="countdown" role="timer" aria-live="off" aria-label="Time until Trinity's birthday">
+        <div class="cd-unit"><strong id="cdDays">00</strong><span>Days</span></div><i aria-hidden="true">:</i>
+        <div class="cd-unit"><strong id="cdHours">00</strong><span>Hours</span></div><i aria-hidden="true">:</i>
+        <div class="cd-unit"><strong id="cdMins">00</strong><span>Minutes</span></div><i aria-hidden="true">:</i>
+        <div class="cd-unit"><strong id="cdSecs">00</strong><span>Seconds</span></div>
       </div>
-      <p class="countdown-date">08 DECEMBER 2026 · 00:00 SAST</p>
+      <p class="countdown-sub">When the clock strikes twelve, the whole night turns pink.</p>
+      <div class="countdown-meta"><span>08 · 12 · 2026</span><span>00:00 · SAST (UTC+2)</span></div>
+      <p class="countdown-hint">Keep this page open. Midnight will find you here. ♡</p>
+    </div>
+
+    <button class="preview-trigger" id="previewTrigger" type="button" aria-label="Preview access" aria-expanded="false"><svg><use href="#i-spark"/></svg></button>
+    <form class="preview-panel glass" id="previewPanel" hidden autocomplete="off">
+      <p class="eyebrow">A little early?</p>
+      <p class="preview-label">Enter the preview code</p>
+      <input id="previewCode" inputmode="numeric" maxlength="4" placeholder="••••" aria-label="Preview code">
+      <button class="btn btn-primary btn-sm" type="submit">Unlock preview</button>
+      <small id="previewError" aria-live="polite"></small>
+    </form>
+  </section>
+
+  <!-- ============ CINEMATIC OPENING ============ -->
+  <section class="cinema" id="cinema" hidden aria-label="Midnight reveal">
+    <div class="wall-stage"><div class="wall" id="wall"></div></div>
+    <div class="cinema-vignette" aria-hidden="true"></div>
+    <div class="cinema-flash" aria-hidden="true"></div>
+    <div class="cinema-title" id="cinemaTitle" aria-hidden="true">
+      <span class="cinema-time">00:00</span>
+      <span class="script">it's midnight, Trinity</span>
+    </div>
+    <button class="skip-btn" id="skipIntro" type="button">Skip <svg><use href="#i-right"/></svg></button>
+
+    <div class="banner" id="banner" role="dialog" aria-labelledby="bannerTitle" aria-hidden="true">
+      <div class="banner-frame">
+        <span class="banner-corner tl"></span><span class="banner-corner tr"></span><span class="banner-corner bl"></span><span class="banner-corner br"></span>
+        <p class="eyebrow">08 · 12 · 2026 &nbsp;·&nbsp; 00:00 SAST</p>
+        <p class="script banner-script">it's officially your day</p>
+        <h2 id="bannerTitle">Happy Birthday,<br><em>Trinity!!!!</em></h2>
+        <p class="banner-copy">The whole night was waiting for you. Now everything turns soft, pink and golden.</p>
+        <button class="btn btn-primary" id="enterWorld" type="button">Enter your birthday world <svg><use href="#i-arrow"/></svg></button>
+      </div>
     </div>
   </section>
 
-  <section class="cinematic" id="cinematic" hidden>
-    <div class="video-wall" id="videoWall"></div>
-    <div class="cinematic-shade"></div>
-    <div class="birthday-banner">
-      <p class="script">today, we celebrate you</p>
-      <h2>Happy Birthday,<br><em>Trinity!!!!</em></h2>
-      <p>08 · 12 · 2026</p>
-      <button class="primary" id="enterWorld">Enter your birthday world ♡</button>
-    </div>
-  </section>
-
-  <div class="site-shell" id="siteShell" hidden>
-    <header class="nav">
-      <a class="brand" href="#home">T<span>♡</span></a>
-      <nav>
-        <a href="#wishes">Wishes</a>
-        <a href="#memories">Memories</a>
-        <a href="#letter">Your letter</a>
-        <a href="#music">Music</a>
+  <!-- ============ PHASE 2 · THE SOFT-PINK HOMEPAGE ============ -->
+  <div class="site" id="site" hidden>
+    <header class="nav" id="nav">
+      <a class="brand" href="#top" aria-label="Back to top">T<span>♡</span></a>
+      <nav class="nav-links" aria-label="Sections">
+        <a href="#about">Her</a><a href="#postcards">Postcards</a><a href="#memories">Memories</a><a href="#letter">Letter</a><a href="#cake">Cake</a>
       </nav>
-      <button id="navMusic" class="nav-music">♫</button>
+      <span class="nav-date">08 · 12 · 26</span>
     </header>
 
-    <main>
-      <section class="hero" id="home">
-        <div class="hero-decoration">✳</div>
-        <p class="eyebrow">08 · 12 · 2026 &nbsp; / &nbsp; A DAY FOR YOU</p>
-        <p class="script">a little more amour, a little more magic</p>
-        <h1>Happy<br>birthday,<br><em>Trinity.</em></h1>
-        <p class="hero-copy">The world is a little lovelier with you in it.</p>
-        <a class="text-link" href="#wishes">There's a little more ↓</a>
-        <span class="hero-side">A PERSONAL ARCHIVE<br>OF ALL THINGS LOVELY</span>
+    <main id="top">
+      <!-- Hero -->
+      <section class="hero" id="hero">
+        <div class="hero-blob blob-1" aria-hidden="true"></div>
+        <div class="hero-blob blob-2" aria-hidden="true"></div>
+        <div class="hero-text">
+          <p class="eyebrow hero-in" style="--d:.1s">08 · 12 · 2026 &nbsp;/&nbsp; A DAY FOR YOU</p>
+          <p class="script hero-prelude hero-in" style="--d:.25s">today, the world celebrates&hellip;</p>
+          <h1 class="hero-title">
+            <span class="line"><span class="hero-in" style="--d:.35s">Happy</span></span>
+            <span class="line"><span class="hero-in" style="--d:.5s">birthday,</span></span>
+            <span class="line"><em class="hero-in" style="--d:.65s">Trinity.</em></span>
+          </h1>
+          <p class="hero-sub hero-in" style="--d:.85s">Lovely, sweet, divine, and a little goofy.<br>This whole page is about you.</p>
+          <a class="text-link hero-in" style="--d:1s" href="#postcards">Open your postcards <svg><use href="#i-down"/></svg></a>
+        </div>
+        <figure class="hero-arch hero-in" style="--d:.5s">
+          <div class="arch-inner"><video id="heroClip" muted playsinline loop preload="none" aria-hidden="true"></video></div>
+          <div class="badge" aria-hidden="true">
+            <svg viewBox="0 0 200 200"><defs><path id="badgeCircle" d="M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0"/></defs>
+              <text><textPath href="#badgeCircle">HAPPY BIRTHDAY TRINITY · 08 DECEMBER 2026 · WITH LOVE ·</textPath></text></svg>
+            <span>T</span>
+          </div>
+          <figcaption>Nº 08 · the birthday girl, in motion</figcaption>
+        </figure>
+        <div class="hero-foot"><span>01 — A CELEBRATION OF YOU</span><span>SCROLL TO WANDER ↓</span></div>
       </section>
 
-      <section class="section wishes" id="wishes">
-        <p class="eyebrow">01 — A COLLECTION OF LITTLE REMINDERS</p>
-        <h2>A few words<br><em>to keep.</em></h2>
-        <p class="section-intro">Tap a postcard. There's something written on the other side.</p>
-        <div class="postcards">
-          <button class="postcard">
-            <span class="front"><small>POSTCARD Nº 01</small><b>Keep choosing<br>the beautiful.</b><i>✿</i></span>
-            <span class="back">May life keep giving you reasons to smile, to dream, and to be wonderfully yourself. ♡</span>
+      <div class="ribbon" aria-hidden="true"><div class="ribbon-track">
+        <span>TRINITY</span><i>✦</i><span>LOVELY</span><i>✦</i><span>SWEET</span><i>✦</i><span>DIVINE</span><i>✦</i><span>KIND</span><i>✦</i><span>A LITTLE GOOFY</span><i>✦</i><span>EXTREMELY HOT</span><i>✦</i>
+        <span>TRINITY</span><i>✦</i><span>LOVELY</span><i>✦</i><span>SWEET</span><i>✦</i><span>DIVINE</span><i>✦</i><span>KIND</span><i>✦</i><span>A LITTLE GOOFY</span><i>✦</i><span>EXTREMELY HOT</span><i>✦</i>
+      </div></div>
+
+      <!-- About her -->
+      <section class="about section" id="about">
+        <div class="section-index reveal">01 <span>— THE BIRTHDAY GIRL</span></div>
+        <div class="about-grid">
+          <div class="about-head reveal">
+            <p class="eyebrow">CHAPTER ONE · ON TRINITY</p>
+            <h2>Lovely, sweet,<br><em>divine.</em></h2>
+            <p class="script">and a little bit goofy ♡</p>
+          </div>
+          <div class="about-copy reveal">
+            <p class="dropcap">Some people walk into a room and everything softens a little. Today is a celebration of exactly that kind of person.</p>
+            <p>A wonderful companion. A beautiful daughter. A full-time, deeply devoted mother to her cats. Someone mature beyond the usual, kind without trying, and funny in the way that sneaks up on you.</p>
+          </div>
+        </div>
+
+        <div class="index-wrap">
+          <ol class="trinity-index reveal" aria-label="The Trinity index">
+            <li><span>01</span>Lovely</li>
+            <li><span>02</span>Sweet</li>
+            <li><span>03</span>Divine</li>
+            <li><span>04</span>Kind</li>
+            <li><span>05</span>Mature</li>
+            <li><span>06</span>A little goofy</li>
+            <li class="hot"><span>07</span>Extremely, really, truly hot</li>
+          </ol>
+
+          <article class="ticket reveal" aria-label="Manifestation ticket for Goliath">
+            <div class="ticket-main">
+              <p class="eyebrow">OFFICIAL MANIFESTATION · Nº 001</p>
+              <h3>Goliath</h3>
+              <p class="ticket-sub">Future family member. Arriving soon enough.</p>
+              <dl>
+                <div><dt>For</dt><dd>Trinity, cat mom extraordinaire</dd></div>
+                <div><dt>Status</dt><dd>Written · sealed · on its way</dd></div>
+              </dl>
+            </div>
+            <div class="ticket-stub">
+              <svg><use href="#i-paw"/></svg>
+              <span>ADMIT<br>ONE<br>PET</span>
+            </div>
+            <span class="ticket-stamp">MANIFESTED</span>
+          </article>
+        </div>
+      </section>
+
+      <!-- Postcards -->
+      <section class="postcards section" id="postcards">
+        <div class="section-head centered reveal">
+          <p class="eyebrow">POSTCARDS, POSTMARKED FOR YOU</p>
+          <h2>A few words<br><em>to keep.</em></h2>
+          <p>Tap a postcard. There's something written on the other side.</p>
+        </div>
+        <div class="postcard-grid">
+          <button class="postcard reveal" type="button" aria-pressed="false" aria-label="Postcard one, tap to flip">
+            <span class="pc-face pc-front">
+              <span class="pc-stamp"><svg><use href="#i-heart"/></svg><small>08·12</small></span>
+              <span class="pc-postmark">JOHANNESBURG · 00:00 · SAST</span>
+              <small class="pc-no">POSTCARD Nº 01</small>
+              <b>Amour,<br>joy &amp; light.</b>
+              <span class="pc-hint">tap to turn over</span>
+            </span>
+            <span class="pc-face pc-back"><span class="pc-lines">May this year love you back loudly, in amour, in joy, and in all the light you give away so easily. ♡</span><span class="pc-sign">— A.</span></span>
           </button>
-          <button class="postcard">
-            <span class="front"><small>POSTCARD Nº 02</small><b>More life.<br>More laughter.</b><i>✳</i></span>
-            <span class="back">Here's to belly laughs, spontaneous plans, beautiful surprises and memories worth keeping.</span>
+          <button class="postcard reveal" type="button" aria-pressed="false" aria-label="Postcard two, tap to flip">
+            <span class="pc-face pc-front">
+              <span class="pc-stamp"><svg><use href="#i-paw"/></svg><small>MEOW</small></span>
+              <span class="pc-postmark">THE CAT COMMITTEE · OFFICIAL</span>
+              <small class="pc-no">POSTCARD Nº 02</small>
+              <b>Cat mom<br>of the year.</b>
+              <span class="pc-hint">tap to turn over</span>
+            </span>
+            <span class="pc-face pc-back"><span class="pc-lines">To the most devoted cat mother in the land. Your babies are spoiled, adored and very, very lucky. (So are the rest of us.)</span><span class="pc-sign">— A.</span></span>
           </button>
-          <button class="postcard">
-            <span class="front"><small>POSTCARD Nº 03</small><b>Soft heart.<br>Big dreams.</b><i>♡</i></span>
-            <span class="back">Keep your softness. Keep your wonder. Never let the world take away your light.</span>
+          <button class="postcard reveal" type="button" aria-pressed="false" aria-label="Postcard three, tap to flip">
+            <span class="pc-face pc-front">
+              <span class="pc-stamp"><svg><use href="#i-spark"/></svg><small>SOON</small></span>
+              <span class="pc-postmark">THE UNIVERSE · RECEIVED</span>
+              <small class="pc-no">POSTCARD Nº 03</small>
+              <b>Manifesting<br>Goliath.</b>
+              <span class="pc-hint">tap to turn over</span>
+            </span>
+            <span class="pc-face pc-back"><span class="pc-lines">Written, sealed and stamped: Goliath is on his way. Soon enough. The universe has officially been notified.</span><span class="pc-sign">— A.</span></span>
+          </button>
+          <button class="postcard reveal" type="button" aria-pressed="false" aria-label="Postcard four, tap to flip">
+            <span class="pc-face pc-front">
+              <span class="pc-stamp"><svg><use href="#i-heart"/></svg><small>HOT</small></span>
+              <span class="pc-postmark">PUBLIC SERVICE · ANNOUNCEMENT</span>
+              <small class="pc-no">POSTCARD Nº 04</small>
+              <b>Extremely, really,<br>truly hot.</b>
+              <span class="pc-hint">tap to turn over</span>
+            </span>
+            <span class="pc-face pc-back"><span class="pc-lines">No further notes. This postcard exists purely to state facts. Happy birthday, gorgeous. ♡</span><span class="pc-sign">— A.</span></span>
           </button>
         </div>
       </section>
 
-      <section class="section memories" id="memories">
-        <p class="eyebrow">02 — LITTLE MOMENTS IN MOTION</p>
-        <h2>A little glimpse<br><em>of lovely things.</em></h2>
-        <p class="section-intro">A collection of moments, moving pictures and little things worth revisiting.</p>
-        <div class="memory-grid" id="memoryGrid"></div>
+      <!-- Memories -->
+      <section class="memories section" id="memories">
+        <div class="section-index reveal">02 <span>— LITTLE THINGS IN MOTION</span></div>
+        <div class="section-head reveal">
+          <p class="eyebrow">THE REEL</p>
+          <h2>Little moments,<br><em>lovely moods.</em></h2>
+          <p>A reel of little things that felt like you. Tap any one to watch it big.</p>
+        </div>
+        <div class="reel-wrap">
+          <button class="reel-nav prev" id="reelPrev" type="button" aria-label="Scroll reel back"><svg><use href="#i-left"/></svg></button>
+          <div class="reel" id="reel" tabindex="0" aria-label="Clip reel"></div>
+          <button class="reel-nav next" id="reelNext" type="button" aria-label="Scroll reel forward"><svg><use href="#i-right"/></svg></button>
+        </div>
+        <p class="reel-count" id="reelCount"></p>
       </section>
 
-      <section class="section letter-section" id="letter">
-        <div class="letter-heading">
-          <p class="eyebrow">03 — A NOTE, FOLDED JUST FOR YOU</p>
-          <h2>A letter,<br><em>just for you.</em></h2>
-          <p>A few words that felt worth sending.</p>
-          <p class="script">Whenever you're ready ♡</p>
+      <!-- Letter -->
+      <section class="letter section" id="letter">
+        <div class="letter-layout">
+          <div class="letter-intro reveal">
+            <p class="eyebrow">A NOTE, FOLDED JUST FOR YOU</p>
+            <h2>A letter,<br><em>sealed with a T.</em></h2>
+            <p>One small envelope with a few words that felt worth sending at midnight.</p>
+            <span class="script">whenever you're ready ♡</span>
+          </div>
+          <div class="envelope-wrap reveal">
+            <button class="envelope" id="envelope" type="button" aria-label="Break the seal and open the letter" aria-expanded="false">
+              <span class="env-back"></span>
+              <span class="env-card"><span>For Trinity,</span><small>with love</small></span>
+              <span class="env-front"></span>
+              <span class="env-flap"></span>
+              <span class="seal"><span class="seal-half l">T</span><span class="seal-half r">T</span></span>
+            </button>
+            <p class="env-hint">tap the wax seal to break it</p>
+          </div>
         </div>
 
-        <div class="envelope-wrap">
-          <button class="envelope" id="envelope" aria-label="Open your birthday letter">
-            <span class="envelope-paper">For Trinity, with love</span>
-            <span class="envelope-flap"></span>
-            <span class="wax-seal">T</span>
-          </button>
-          <button class="text-link" id="openLetter">Break the seal ↗</button>
-        </div>
-
-        <article class="letter-paper" id="letterPaper" hidden>
-          <p class="eyebrow">08 DECEMBER 2026 · A LETTER FOR YOU</p>
-          <h3>Dear Trinity,</h3>
-          <p>Happy, happy birthday! ♡</p>
-          <p>I wanted to be one of the very first people to wish you a beautiful birthday, and I hope today is everything you deserve it to be. May it be filled with amour, laughter, warmth, little surprises and an extraordinary amount of happiness.</p>
-          <p>I hope you get to enjoy every bit of today. I hope you feel appreciated, celebrated and reminded of just how lovely you are. You're a wonderful companion, a wonderful daughter, and from what I can tell, a rather devoted mother to your little cats. I'm also manifesting that pet Goliath for you soon enough. We simply cannot give up on that dream. 😭</p>
-          <p>It's quite funny to think that we've known each other for less than a month. In the grand scheme of things, that's hardly any time at all. Yet, genuinely, I'd love to get to know you so much more. There's still so much I'd like to discover about you, the things you enjoy, the things that make you laugh, the things you care about, and all the little details that make you who you are.</p>
-          <p>You're genuinely such a sweet, divine and kind person. I admire your maturity, your goofy side, and the way you can be so lovely without even trying. And, of course, I would be doing you a disservice if I failed to mention that you're extremely, really, truly hot. I mean, let's not pretend otherwise. 😭</p>
-          <p>May this next chapter bring you beautiful experiences, meaningful connections, good health, opportunities, peace and every little thing your heart has been hoping for. I hope you continue to grow into everything you wish to become, without ever feeling that you have to rush the process.</p>
-          <p>Enjoy your day, birthday girl. You deserve to be celebrated, today and always.</p>
-          <p class="script signoff">With love, always,<br>Ayanda ♡</p>
+        <article class="letter-paper" id="letterPaper" aria-hidden="true">
+          <p class="letter-date">08 DECEMBER 2026 · 00:00 SAST</p>
+          <h3 class="letter-greet">To Trinity,</h3>
+          <p>Happy birthday, beautiful! 🤍</p>
+          <p>If this opened right at midnight, then I made it. I really, really wanted to be one of the very first people to say it, so: happy, happy birthday.</p>
+          <p>I hope today wraps you up in amour, joy and light, in all the little ways and all the big ones. You deserve a day that feels as warm as you make everyone else feel.</p>
+          <p>From what I've seen, you're such a wonderful companion, a beautiful daughter, and without question the most devoted mother your cats could ever ask for. They're lucky. And I'm officially manifesting Goliath for you. He's coming, soon enough. Put it in writing. (I just did.)</p>
+          <p>I know it's been less than a month since we started getting to know each other, and honestly? I want to dig in. Your stories, your favourite things, your strangest little opinions, the songs you play on repeat, all of it. Consider this me raising my hand for so much more.</p>
+          <p>So here's what I've gathered so far: you're lovely. Sweet. Divine. Kind. Mature in a way that's rare, and a little goofy in a way that's even rarer. And, for the record, extremely, really, truly hot. I'm just stating facts.</p>
+          <p>I made this little corner of the internet just for you. I hope it made you smile at least once. Okay, maybe twice.</p>
+          <p>Happy birthday, Trinity. Here's to you. ♡</p>
+          <p class="letter-sign">With love,<br><span>Ayanda</span> 🤍</p>
+          <p class="letter-ps">P.S. Goliath, if you're reading this: your mom's waiting.</p>
         </article>
       </section>
 
-      <section class="section wish-section">
-        <p class="eyebrow">04 — A LITTLE WISH FOR YOUR NEXT CHAPTER</p>
-        <h2>May life be<br><em>kind to you.</em></h2>
-        <p>May your heart stay full, your path keep opening, and may you always find a little magic in the ordinary.</p>
-        <button class="outline" id="flowerWish">Tap for a birthday wish ✿</button>
-        <p id="wishResponse" aria-live="polite"></p>
-      </section>
-
-      <section class="section music-section" id="music">
-        <p class="eyebrow">05 — THE SOUNDTRACK TO YOUR DAY</p>
-        <h2>Press play.<br><em>Stay awhile.</em></h2>
-        <p class="section-intro">A little collection of songs for the birthday girl.</p>
-        <div class="music-card">
-          <div class="record" id="record"><span>T ♡</span></div>
-          <div class="player-info">
-            <p class="eyebrow">NOW PLAYING</p>
-            <h3 id="trackTitle">Your birthday soundtrack</h3>
-            <p id="trackArtist">A little love in every note</p>
-            <div class="player-controls">
-              <button id="shuffle">⤨</button>
-              <button id="previous">↶</button>
-              <button id="play">▶</button>
-              <button id="next">↷</button>
-            </div>
-            <input type="range" id="seek" min="0" max="100" value="0" aria-label="Track position">
-            <div class="track-times"><span id="currentTime">0:00</span><span id="duration">0:00</span></div>
-            <div class="playlist" id="playlist"></div>
-          </div>
+      <!-- Cake -->
+      <section class="cake-section section" id="cake">
+        <div class="section-head centered reveal">
+          <p class="eyebrow">THE MOST IMPORTANT PART</p>
+          <h2>Make a wish,<br><em>birthday girl.</em></h2>
+          <p>Tap each candle to blow it out, or blow on your mic if you're feeling brave.</p>
         </div>
-      </section>
-
-      <section class="section cake-section">
-        <p class="eyebrow">06 — THE MOST IMPORTANT PART</p>
-        <h2>Make a wish,<br><em>birthday girl.</em></h2>
-        <div class="cake-scene">
+        <div class="cake-scene reveal">
           <div class="candles" id="candles"></div>
           <div class="cake">
-            <div class="icing"></div>
-            <div class="cake-side"><span>♡</span><small>sweet beginnings</small></div>
+            <div class="cake-tier top"><span class="drip"></span></div>
+            <div class="cake-tier bottom"><span class="cake-word">Trinity</span><span class="pearls"></span></div>
           </div>
-          <div class="plate"></div>
+          <div class="cake-plate"></div>
         </div>
-        <button class="primary" id="blowCandles">Make a wish & blow out the candles ✧</button>
-        <p id="cakeResponse" aria-live="polite">Close your eyes. Think of something wonderful.</p>
+        <div class="cake-actions">
+          <button class="btn btn-primary" id="blowAll" type="button">Blow them all out <svg><use href="#i-spark"/></svg></button>
+          <button class="btn btn-ghost" id="micBlow" type="button"><svg><use href="#i-mic"/></svg> Use my mic</button>
+        </div>
+        <p class="cake-msg" id="cakeMsg" aria-live="polite">Close your eyes. Think of something wonderful.</p>
+      </section>
+
+      <!-- Finale -->
+      <section class="finale section" id="finale">
+        <div class="finale-stars" aria-hidden="true">✧ &nbsp; ✦ &nbsp; ✧</div>
+        <p class="eyebrow reveal">AND BEFORE YOU GO&hellip;</p>
+        <h2 class="reveal">The world is lovelier<br><em>with you in it.</em></h2>
+        <p class="finale-script reveal">Happy birthday, Trinity.</p>
+        <p class="finale-copy reveal">May this year bring you everything you've been wishing for, and a very big cat named Goliath.</p>
+        <div class="finale-mark" aria-hidden="true">T<span>♡</span>A</div>
+        <a class="text-link" href="#top">Back to the beginning <svg><use href="#i-chev"/></svg></a>
       </section>
     </main>
 
-    <footer>
-      <p class="script">the world is lovelier with you in it</p>
-      <h2>Happy Birthday, Trinity. ♡</h2>
-      <p>MADE WITH A LITTLE EXTRA LOVE · AYANDA</p>
-      <a href="#home">BACK TO THE BEGINNING ↑</a>
-    </footer>
+    <footer class="footer"><span>MADE AT MIDNIGHT, WITH A LITTLE EXTRA LOVE</span><span>FOR TRINITY · FROM AYANDA · 08.12.2026</span></footer>
   </div>
 
-  <aside class="mini-player" id="miniPlayer" hidden>
-    <div class="mini-disc">T</div>
-    <div class="mini-meta">
-      <small>NOW PLAYING</small>
-      <strong id="miniTitle">Your soundtrack</strong>
-      <span id="miniArtist">♡</span>
+  <!-- Now playing toast -->
+  <div class="toast glass" id="toast" role="status" aria-live="polite">
+    <span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+    <span class="toast-meta"><small>NOW PLAYING</small><b id="toastTitle">—</b><span id="toastArtist">—</span></span>
+  </div>
+
+  <!-- Floating mini-player dock -->
+  <aside class="dock glass" id="dock" aria-label="Music player">
+    <div class="dock-panel" id="dockPanel" hidden>
+      <div class="dock-progress">
+        <input type="range" id="seek" min="0" max="1000" value="0" step="1" aria-label="Seek">
+        <div class="dock-times"><span id="tCur">0:00</span><span id="tDur">0:00</span></div>
+      </div>
+      <div class="dock-panel-head">
+        <span class="eyebrow">THE SOUNDTRACK · <span id="trackCount">0</span> SONGS</span>
+        <button class="icon-btn mode" id="shuffleBtn" type="button" aria-pressed="true" aria-label="Shuffle"><svg><use href="#i-shuffle"/></svg></button>
+      </div>
+      <ol class="tracklist" id="tracklist"></ol>
     </div>
-    <button id="miniPlay" aria-label="Play or pause">▶</button>
+    <div class="dock-bar">
+      <span class="dock-disc" id="dockDisc" aria-hidden="true"><span>T</span></span>
+      <span class="dock-meta">
+        <b id="dockTitle">The soundtrack</b>
+        <span id="dockArtist">for Trinity</span>
+        <span class="dock-line"><span id="dockLine"></span></span>
+      </span>
+      <button class="icon-btn" id="prevBtn" type="button" aria-label="Previous song"><svg><use href="#i-prev"/></svg></button>
+      <button class="icon-btn play" id="playBtn" type="button" aria-label="Play"><svg><use href="#i-play" id="playIcon"/></svg></button>
+      <button class="icon-btn" id="nextBtn" type="button" aria-label="Next song"><svg><use href="#i-next"/></svg></button>
+      <button class="icon-btn expand" id="expandBtn" type="button" aria-label="Open playlist" aria-expanded="false"><svg><use href="#i-chev"/></svg></button>
+    </div>
   </aside>
 
-  <div class="toast" id="toast" role="status" aria-live="polite">
-    <span class="equalizer"><i></i><i></i><i></i><i></i></span>
-    <span><small>NOW PLAYING</small><strong id="toastTitle">A little music</strong><em id="toastArtist"></em></span>
+  <!-- Lightbox -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Clip viewer" aria-hidden="true">
+    <button class="lb-btn lb-close" id="lbClose" type="button" aria-label="Close"><svg><use href="#i-close"/></svg></button>
+    <button class="lb-btn lb-prev" id="lbPrev" type="button" aria-label="Previous clip"><svg><use href="#i-left"/></svg></button>
+    <div class="lb-stage"><video id="lbVideo" playsinline loop preload="metadata"></video></div>
+    <button class="lb-btn lb-next" id="lbNext" type="button" aria-label="Next clip"><svg><use href="#i-right"/></svg></button>
+    <div class="lb-bar">
+      <span id="lbCount">01 / 01</span>
+      <button class="lb-sound" id="lbSound" type="button" aria-pressed="false"><svg><use href="#i-mute" id="lbSoundIcon"/></svg><span>Sound off</span></button>
+    </div>
   </div>
 
   <audio id="audio" preload="metadata"></audio>
-  <script src="app.js"></script>
+  <script src="app.js" defer></script>
 </body>
 </html>

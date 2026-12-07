@@ -1,0 +1,1876 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Maison Sonore — Birthday Vinyl Player</title>
+
+  <!-- Editorial & Geometric Luxury Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+          },
+          colors: {
+            ivory: '#FAF6F2',
+            silk: '#F4EDE6',
+            blush: '#E8C5C8',
+            blushDeep: '#D5A3A8',
+            champagne: '#C6A87C',
+            champagneLight: '#DFC9A6',
+            espresso: '#2C2224',
+            taupe: '#8E797D',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    :root {
+      --bg-ivory: #FAF6F2;
+      --bg-silk: #F4EDE6;
+      --accent-blush: #E8C5C8;
+      --accent-gold: #C6A87C;
+      --text-espresso: #2C2224;
+      --text-taupe: #8E797D;
+      --glass-bg: rgba(250, 246, 242, 0.78);
+      --glass-border: rgba(44, 34, 36, 0.10);
+      --spring-ease: cubic-bezier(0.22, 1, 0.36, 1);
+      --arm-ease: cubic-bezier(0.34, 1.25, 0.64, 1);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background-color: var(--bg-ivory);
+      color: var(--text-espresso);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      overflow-x: hidden;
+      background-image:
+        radial-gradient(circle at 15% 18%, rgba(232, 197, 200, 0.36) 0%, transparent 46%),
+        radial-gradient(circle at 85% 82%, rgba(198, 168, 124, 0.24) 0%, transparent 50%),
+        linear-gradient(180deg, #FCF9F6 0%, #F6EFE8 100%);
+    }
+
+    /* Subtle silk grain texture overlay */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.03;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      z-index: 0;
+    }
+
+    /* Luxury Glass Panel */
+    .luxury-glass {
+      background: var(--glass-bg);
+      backdrop-filter: blur(22px) saturate(135%);
+      -webkit-backdrop-filter: blur(22px) saturate(135%);
+      border: 1px solid var(--glass-border);
+      box-shadow:
+        0 24px 60px -15px rgba(44, 34, 36, 0.11),
+        0 4px 16px -4px rgba(198, 168, 124, 0.14),
+        inset 0 1px 0 rgba(255, 255, 255, 0.85);
+    }
+
+    /* Realistic Vinyl Disc Styling */
+    .vinyl-platter {
+      position: relative;
+      border-radius: 9999px;
+      background: radial-gradient(circle at center, #261E20 0%, #171213 58%, #221A1C 100%);
+      box-shadow:
+        0 22px 44px -12px rgba(44, 34, 36, 0.34),
+        0 0 0 6px rgba(255, 255, 255, 0.65),
+        0 0 0 7px rgba(198, 168, 124, 0.35),
+        inset 0 0 24px rgba(0, 0, 0, 0.85);
+      transition: transform 0.6s var(--spring-ease), box-shadow 0.6s var(--spring-ease);
+    }
+
+    /* Micro-grooves on vinyl */
+    .vinyl-grooves {
+      position: absolute;
+      inset: 5%;
+      border-radius: 9999px;
+      background: repeating-radial-gradient(
+        circle at center,
+        rgba(255, 255, 255, 0.035) 0px,
+        rgba(255, 255, 255, 0.035) 1px,
+        transparent 1.5px,
+        transparent 4px
+      );
+      pointer-events: none;
+    }
+
+    /* Specular light sheen across vinyl */
+    .vinyl-sheen {
+      position: absolute;
+      inset: 0;
+      border-radius: 9999px;
+      background: conic-gradient(
+        from 35deg,
+        transparent 0deg,
+        rgba(255, 245, 238, 0.14) 28deg,
+        transparent 62deg,
+        transparent 180deg,
+        rgba(232, 197, 200, 0.13) 212deg,
+        transparent 248deg,
+        transparent 360deg
+      );
+      pointer-events: none;
+    }
+
+    /* Continuous Vinyl Rotation */
+    @keyframes spinVinyl {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    .vinyl-spinning {
+      animation: spinVinyl 7.5s linear infinite;
+    }
+
+    .vinyl-paused {
+      animation-play-state: paused;
+    }
+
+    /* Gold Foil & Blush Center Label */
+    .vinyl-label {
+      position: absolute;
+      inset: 31%;
+      border-radius: 9999px;
+      background:
+        radial-gradient(circle at 30% 25%, #F6E5E6 0%, #E8C5C8 48%, #D6A8AC 100%);
+      border: 2px solid #C6A87C;
+      box-shadow:
+        inset 0 1px 3px rgba(255, 255, 255, 0.8),
+        0 0 0 3px rgba(24, 18, 19, 0.85);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 10px;
+      overflow: hidden;
+    }
+
+    /* Spindle hole */
+    .vinyl-spindle {
+      width: 11px;
+      height: 11px;
+      border-radius: 9999px;
+      background: #FAF6F2;
+      border: 1.5px solid #C6A87C;
+      box-shadow: inset 0 1px 2px rgba(44, 34, 36, 0.35);
+      z-index: 5;
+    }
+
+    /* Articulated Tonearm */
+    .tonearm-assembly {
+      position: absolute;
+      top: -6px;
+      right: 6px;
+      width: 108px;
+      height: 195px;
+      transform-origin: 76px 28px;
+      transform: rotate(-28deg);
+      transition: transform 0.95s var(--arm-ease);
+      pointer-events: none;
+      z-index: 20;
+      filter: drop-shadow(0 8px 12px rgba(44, 34, 36, 0.22));
+    }
+
+    .tonearm-assembly.is-playing {
+      transform: rotate(3deg);
+    }
+
+    .tonearm-assembly.is-switching {
+      transform: rotate(-16deg);
+      transition: transform 0.42s var(--spring-ease);
+    }
+
+    /* Smooth Track Title Crossfade Transition */
+    .track-fade-enter {
+      opacity: 0;
+      transform: translateY(6px);
+    }
+
+    .track-meta-transition {
+      transition: opacity 0.38s var(--spring-ease), transform 0.38s var(--spring-ease);
+    }
+
+    /* Expanded vs Collapsed Container Morph */
+    .player-expanded-shell {
+      transition:
+        opacity 0.5s var(--spring-ease),
+        transform 0.55s var(--spring-ease),
+        max-height 0.55s var(--spring-ease);
+      transform-origin: bottom center;
+    }
+
+    .player-expanded-shell.is-collapsed {
+      opacity: 0;
+      transform: translateY(28px) scale(0.95);
+      pointer-events: none;
+      max-height: 0;
+      overflow: hidden;
+      margin: 0;
+    }
+
+    .floating-dock-shell {
+      transition:
+        opacity 0.48s var(--spring-ease),
+        transform 0.52s var(--spring-ease);
+    }
+
+    .floating-dock-shell.is-hidden {
+      opacity: 0;
+      transform: translate(-50%, 115%) scale(0.94);
+      pointer-events: none;
+    }
+
+    /* Now Playing Notification Toast */
+    .now-playing-toast {
+      transition:
+        opacity 0.52s var(--spring-ease),
+        transform 0.55s var(--spring-ease);
+    }
+
+    .now-playing-toast.toast-hidden {
+      opacity: 0;
+      transform: translate(-50%, -26px) scale(0.96);
+      pointer-events: none;
+    }
+
+    @keyframes toastShimmer {
+      0% { transform: translateX(-100%); }
+      100% { transform: translateX(220%); }
+    }
+
+    .toast-progress-bar::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      width: 45%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.75), transparent);
+      animation: toastShimmer 2.4s ease-in-out infinite;
+    }
+
+    /* Custom Range Sliders (Scrubber & Volume) */
+    input[type="range"].luxury-range {
+      -webkit-appearance: none;
+      appearance: none;
+      background: transparent;
+      cursor: pointer;
+    }
+
+    input[type="range"].luxury-range::-webkit-slider-runnable-track {
+      height: 4px;
+      border-radius: 999px;
+    }
+
+    input[type="range"].luxury-range::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 13px;
+      height: 13px;
+      border-radius: 999px;
+      background: #2C2224;
+      border: 2px solid #FAF6F2;
+      box-shadow: 0 2px 6px rgba(44, 34, 36, 0.28);
+      margin-top: -4.5px;
+      transition: transform 0.2s var(--spring-ease), background-color 0.2s ease;
+    }
+
+    input[type="range"].luxury-range:hover::-webkit-slider-thumb {
+      transform: scale(1.22);
+      background: #C6A87C;
+    }
+
+    /* Equalizer Bars for Active Playlist Row */
+    @keyframes eqPulse {
+      0%, 100% { height: 4px; }
+      50% { height: 14px; }
+    }
+
+    .eq-bar {
+      width: 2.5px;
+      border-radius: 999px;
+      background-color: #C6A87C;
+      animation: eqPulse 0.9s ease-in-out infinite;
+    }
+
+    .eq-bar:nth-child(2) { animation-delay: 0.22s; }
+    .eq-bar:nth-child(3) { animation-delay: 0.44s; }
+    .eq-paused .eq-bar {
+      animation-play-state: paused;
+      height: 5px;
+    }
+
+    /* Subtle Custom Scrollbar for Tracklist */
+    .luxury-scroll::-webkit-scrollbar {
+      width: 5px;
+    }
+    .luxury-scroll::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    .luxury-scroll::-webkit-scrollbar-thumb {
+      background: rgba(142, 121, 125, 0.28);
+      border-radius: 999px;
+    }
+    .luxury-scroll::-webkit-scrollbar-thumb:hover {
+      background: rgba(198, 168, 124, 0.6);
+    }
+
+    /* Pulse ring around vinyl when playing */
+    @keyframes softAura {
+      0%, 100% { transform: scale(1); opacity: 0.45; }
+      50% { transform: scale(1.045); opacity: 0.8; }
+    }
+
+    .vinyl-aura {
+      animation: softAura 4.2s ease-in-out infinite;
+    }
+
+    :root{--mood-bg:#faf6f2;--mood-glow-a:rgba(232,197,200,.42);--mood-glow-b:rgba(198,168,124,.30);--mood-accent:#c6a87c;--mood-accent-2:#e8c5c8;--mood-ink:#2c2224;--mood-speed:18s}
+    body{background:radial-gradient(ellipse at 14% 18%,var(--mood-glow-a),transparent 48%),radial-gradient(ellipse at 86% 78%,var(--mood-glow-b),transparent 52%),linear-gradient(135deg,var(--mood-bg),#f8f2ed 58%,#f1e9e4);transition:background 1.8s ease}
+    body::after{content:"";position:fixed;inset:-20%;z-index:0;pointer-events:none;opacity:.27;background:radial-gradient(circle at 30% 40%,var(--mood-accent-2),transparent 22%),radial-gradient(circle at 70% 60%,var(--mood-accent),transparent 25%);filter:blur(75px);animation:moodDrift var(--mood-speed) ease-in-out infinite alternate;transition:background 1.8s ease}
+    @keyframes moodDrift{0%{transform:translate3d(-2%,-1%,0) scale(.94) rotate(0)}100%{transform:translate3d(3%,2%,0) scale(1.12) rotate(8deg)}}
+    .vinyl-aura{background:radial-gradient(circle,var(--mood-glow-a),var(--mood-glow-b),transparent 72%)!important;filter:blur(24px);transition:background 1.5s ease}
+    .vinyl-label{background:radial-gradient(circle at 30% 25%,color-mix(in srgb,var(--mood-accent-2),white 35%),var(--mood-accent-2) 52%,var(--mood-accent) 100%);transition:background 1.5s ease,border-color 1.5s ease}
+    .eq-bar{background:var(--mood-accent)!important}
+    .mood-caption{display:inline-flex;align-items:center;gap:7px;margin-top:9px;padding:5px 11px;border-radius:999px;background:rgba(255,255,255,.48);border:1px solid rgba(255,255,255,.58);color:var(--mood-ink);font-size:9px;letter-spacing:.18em;text-transform:uppercase;backdrop-filter:blur(12px);transition:color 1s ease}
+    .mood-caption:before{content:"";width:5px;height:5px;border-radius:50%;background:var(--mood-accent);box-shadow:0 0 12px var(--mood-accent)}
+    @media(prefers-reduced-motion:reduce){body:after{animation:none}*,*::before,*::after{transition-duration:.01ms!important}}
+
+  </style>
+</head>
+<body class="antialiased selection:bg-blush/60 selection:text-espresso">
+
+  <!-- =====================================================================
+       FLOATING "NOW PLAYING" LUXURY TOAST NOTIFICATION
+       ===================================================================== -->
+  <div
+    id="nowPlayingToast"
+    role="status"
+    aria-live="polite"
+    class="now-playing-toast toast-hidden fixed top-5 left-1/2 -translate-x-1/2 z-50 w-[92%] max-w-md luxury-glass rounded-2xl px-4 py-3 flex items-center gap-3.5"
+  >
+    <!-- Mini Animated Disc Icon -->
+    <div class="relative w-10 h-10 rounded-full bg-espresso flex items-center justify-center shrink-0 shadow-md border border-champagne/40">
+      <div id="toastMiniDisc" class="w-full h-full rounded-full vinyl-spinning flex items-center justify-center">
+        <div class="w-4 h-4 rounded-full bg-blush border border-champagne flex items-center justify-center">
+          <div class="w-1.5 h-1.5 rounded-full bg-ivory"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="min-w-0 flex-1">
+      <div class="flex items-center justify-between gap-2">
+        <span id="toastBadge" class="text-[10px] font-semibold uppercase tracking-[0.2em] text-champagne">
+          Now Playing
+        </span>
+        <span id="toastTrackIndex" class="text-[10px] font-medium text-taupe tabular-nums">
+          01 / 70
+        </span>
+      </div>
+      <p id="toastTitle" class="font-serif text-lg font-semibold leading-tight text-espresso truncate mt-0.5">
+        Back To You
+      </p>
+      <p id="toastArtist" class="text-xs text-taupe truncate">
+        Selena Gomez
+      </p>
+      <!-- Subtle Shimmer Line -->
+      <div class="relative h-[2px] w-full bg-espresso/10 rounded-full overflow-hidden mt-2">
+        <div id="toastTimerFill" class="toast-progress-bar h-full bg-gradient-to-r from-blushDeep via-champagne to-blushDeep rounded-full w-full transition-transform duration-[3600ms] ease-linear origin-left"></div>
+      </div>
+    </div>
+
+    <button
+      id="closeToastBtn"
+      type="button"
+      aria-label="Dismiss notification"
+      class="p-1.5 rounded-full text-taupe hover:text-espresso hover:bg-espresso/5 transition"
+    >
+      <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+      </svg>
+    </button>
+  </div>
+
+  <!-- =====================================================================
+       MAIN EDITORIAL BIRTHDAY PLAYER STAGE
+       ===================================================================== -->
+  <main class="relative z-10 min-h-screen flex flex-col items-center justify-center px-4 py-10 sm:py-14">
+
+    <!-- Subtle Editorial Header -->
+    <header class="text-center mb-6 sm:mb-8 max-w-lg mx-auto">
+      <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/60 border border-espresso/10 text-[11px] uppercase tracking-[0.22em] text-taupe mb-2.5 shadow-sm">
+        <span class="w-1.5 h-1.5 rounded-full bg-champagne"></span>
+        <span>Birthday Edition • Private Vinyl Lounge</span>
+      </div>
+      <h1 class="font-serif text-3xl sm:text-4xl font-semibold tracking-tight text-espresso">
+        Curated Moments &amp; Melodies
+      </h1>
+      <p class="text-xs sm:text-sm text-taupe mt-1">
+        Press <kbd class="px-1.5 py-0.5 text-[11px] rounded bg-white/80 border border-espresso/10 font-sans text-espresso">Space</kbd> to drop the needle, or <kbd class="px-1.5 py-0.5 text-[11px] rounded bg-white/80 border border-espresso/10 font-sans text-espresso">C</kbd> to dock into mini mode.
+      </p>
+    </header>
+
+    <!-- ===================================================================
+         EXPANDED TURNTABLE PLAYER CARD
+         =================================================================== -->
+    <section
+      id="expandedPlayer"
+      aria-label="Vinyl Music Player"
+      class="player-expanded-shell w-full max-w-[440px] sm:max-w-[470px] luxury-glass rounded-[32px] p-6 sm:p-8 relative"
+    >
+      <!-- Top Utility Bar: Audio Source Status, Folder Loader, Shortcuts & Collapse -->
+      <div class="flex items-center justify-between gap-2 mb-5">
+        <div class="flex items-center gap-2">
+          <!-- Load Local Folder / Files Trigger -->
+          <label
+            for="folderInput"
+            title="Select your local audio folder (audio/) or .m4a files"
+            class="cursor-pointer inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[11px] font-medium bg-white/75 hover:bg-white text-espresso border border-espresso/10 transition shadow-sm"
+          >
+            <svg class="w-3.5 h-3.5 text-champagne" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 7a2 2 0 012-2h4l2 2h8a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2V7z" />
+            </svg>
+            <span>Load Folder</span>
+          </label>
+          <input id="folderInput" type="file" webkitdirectory multiple accept="audio/*" class="hidden" />
+
+          <span
+            id="audioModeBadge"
+            class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] uppercase tracking-[0.14em] font-medium bg-blush/35 text-espresso/80 border border-blushDeep/30"
+          >
+            <span id="audioModeDot" class="w-1.5 h-1.5 rounded-full bg-champagne"></span>
+            <span id="audioModeText">audio/*.m4a</span>
+          </span>
+        </div>
+
+        <div class="flex items-center gap-1.5">
+          <!-- Keyboard Shortcuts Tooltip Button -->
+          <div class="relative group">
+            <button
+              id="shortcutsBtn"
+              type="button"
+              aria-label="Keyboard shortcuts"
+              class="p-2 rounded-full text-taupe hover:text-espresso hover:bg-espresso/5 border border-transparent hover:border-espresso/10 transition"
+            >
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <rect x="2" y="6" width="20" height="12" rx="3" />
+                <path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M8 14h8" stroke-linecap="round" />
+              </svg>
+            </button>
+            <!-- Hover / Focus Shortcut Card -->
+            <div
+              id="shortcutsPopover"
+              class="hidden group-hover:block absolute right-0 top-10 w-64 luxury-glass rounded-2xl p-3.5 text-xs z-40 shadow-xl"
+            >
+              <p class="font-serif text-sm font-semibold text-espresso mb-2 border-b border-espresso/10 pb-1">
+                Turntable Keybinds
+              </p>
+              <ul class="space-y-1.5 text-[11px] text-taupe">
+                <li class="flex justify-between"><span>Play / Pause</span><kbd class="text-espresso font-medium">Space</kbd></li>
+                <li class="flex justify-between"><span>Next / Previous</span><kbd class="text-espresso font-medium">→ / ←</kbd></li>
+                <li class="flex justify-between"><span>Seek ±5 Seconds</span><kbd class="text-espresso font-medium">Shift + → / ←</kbd></li>
+                <li class="flex justify-between"><span>Volume Up / Down</span><kbd class="text-espresso font-medium">↑ / ↓</kbd></li>
+                <li class="flex justify-between"><span>Mute / Unmute</span><kbd class="text-espresso font-medium">M</kbd></li>
+                <li class="flex justify-between"><span>Shuffle / Repeat</span><kbd class="text-espresso font-medium">S / R</kbd></li>
+                <li class="flex justify-between"><span>Playlist Drawer</span><kbd class="text-espresso font-medium">L</kbd></li>
+                <li class="flex justify-between"><span>Collapse / Expand</span><kbd class="text-espresso font-medium">C</kbd></li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Collapse into Floating Dock Button -->
+          <button
+            id="collapseBtn"
+            type="button"
+            title="Minimize to floating bar (C)"
+            aria-label="Collapse player"
+            class="p-2 rounded-full text-taupe hover:text-espresso hover:bg-espresso/5 border border-transparent hover:border-espresso/10 transition"
+          >
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- =================================================================
+           TURNTABLE STAGE: SPINNING VINYL + ARTICULATED TONEARM
+           ================================================================= -->
+      <div class="relative flex items-center justify-center my-3 sm:my-4 select-none">
+        <!-- Soft Ambient Aura Ring -->
+        <div
+          id="vinylAura"
+          class="absolute w-[248px] h-[248px] sm:w-[276px] sm:h-[276px] rounded-full bg-gradient-to-tr from-blush/50 via-champagne/25 to-blush/40 blur-xl opacity-40 pointer-events-none"
+        ></div>
+
+        <!-- Turntable Plinth Ring -->
+        <div class="relative w-[244px] h-[244px] sm:w-[272px] sm:h-[272px] rounded-full p-2.5 bg-gradient-to-b from-white/80 to-silk/90 border border-espresso/10 shadow-inner flex items-center justify-center">
+
+          <!-- Clickable Vinyl Disc -->
+          <div
+            id="vinylDisc"
+            role="button"
+            tabindex="0"
+            aria-label="Toggle vinyl playback"
+            title="Click vinyl to Play / Pause"
+            class="vinyl-platter vinyl-spinning vinyl-paused w-full h-full cursor-pointer flex items-center justify-center"
+          >
+            <div class="vinyl-grooves"></div>
+            <div class="vinyl-sheen"></div>
+
+            <!-- Decorative Gold Inner Ring -->
+            <div class="absolute inset-[27.5%] rounded-full border border-champagne/30 pointer-events-none"></div>
+
+            <!-- Gold Foil & Blush Center Label -->
+            <div class="vinyl-label">
+              <span class="text-[7px] sm:text-[8px] uppercase tracking-[0.22em] text-espresso/70 font-semibold">
+                Side A • 33⅓ RPM
+              </span>
+              <span
+                id="vinylLabelTitle"
+                class="font-serif text-[11px] sm:text-xs font-bold text-espresso leading-tight line-clamp-1 max-w-[92%] mt-0.5"
+              >
+                Back To You
+              </span>
+              <div class="vinyl-spindle my-1"></div>
+              <span
+                id="vinylLabelArtist"
+                class="text-[8px] sm:text-[9px] font-medium text-espresso/80 truncate max-w-[88%]"
+              >
+                Selena Gomez
+              </span>
+            </div>
+          </div>
+
+          <!-- Articulated Tonearm SVG -->
+          <div id="tonearm" class="tonearm-assembly">
+            <svg viewBox="0 0 110 200" class="w-full h-full overflow-visible">
+              <defs>
+                <linearGradient id="goldMetal" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#E7D3B0" />
+                  <stop offset="50%" stop-color="#C6A87C" />
+                  <stop offset="100%" stop-color="#9B7E53" />
+                </linearGradient>
+                <linearGradient id="roseAccent" x1="0%" y1="0%" x2="0%" y2="100%">
+                  <stop offset="0%" stop-color="#F2D7D9" />
+                  <stop offset="100%" stop-color="#D5A3A8" />
+                </linearGradient>
+              </defs>
+
+              <!-- Counterweight -->
+              <rect x="66" y="4" width="20" height="14" rx="4" fill="url(#goldMetal)" stroke="#2C2224" stroke-width="1" />
+
+              <!-- Pivot Base Housing -->
+              <circle cx="76" cy="28" r="16" fill="#FAF6F2" stroke="#C6A87C" stroke-width="1.5" />
+              <circle cx="76" cy="28" r="10" fill="url(#goldMetal)" />
+              <circle cx="76" cy="28" r="3.5" fill="#2C2224" />
+
+              <!-- S-Curved Tonearm Wand -->
+              <path
+                d="M 76 38 L 76 92 C 76 114, 62 124, 55 142 L 48 162"
+                fill="none"
+                stroke="url(#goldMetal)"
+                stroke-width="4.2"
+                stroke-linecap="round"
+              />
+              <!-- Specular highlight on wand -->
+              <path
+                d="M 74.8 39 L 74.8 92 C 74.8 113, 61 123, 54 141 L 47 161"
+                fill="none"
+                stroke="rgba(255,255,255,0.65)"
+                stroke-width="1"
+                stroke-linecap="round"
+              />
+
+              <!-- Headshell & Stylus Cartridge -->
+              <g transform="translate(47, 162) rotate(22)">
+                <rect x="-5.5" y="0" width="11" height="20" rx="2.5" fill="#2C2224" stroke="#C6A87C" stroke-width="1" />
+                <rect x="-3" y="4" width="6" height="9" rx="1" fill="url(#roseAccent)" />
+                <!-- Finger Lift -->
+                <path d="M 5.5 6 Q 13 6 14 2" fill="none" stroke="url(#goldMetal)" stroke-width="1.6" stroke-linecap="round" />
+                <!-- Diamond Stylus Tip -->
+                <circle cx="0" cy="21" r="1.6" fill="#E8C5C8" />
+              </g>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <!-- =================================================================
+           ACTIVE TRACK METADATA & SUBTLE LIVE VISUALIZER
+           ================================================================= -->
+      <div class="text-center mt-4 mb-5 px-2">
+        <div id="trackMetaBlock" class="track-meta-transition">
+          <h2
+            id="trackTitle"
+            class="font-serif text-2xl sm:text-[28px] font-semibold text-espresso leading-snug tracking-tight truncate"
+          >
+            Back To You
+          </h2>
+          <p
+            id="trackArtist"
+            class="text-xs sm:text-sm font-medium text-taupe tracking-wide mt-0.5 truncate"
+          >
+            Selena Gomez
+          </p>
+        </div>
+
+        <!-- Subtle Luxury Frequency Bars -->
+        <div id="miniVisualizer" aria-hidden="true" class="flex items-end justify-center gap-1 h-4 mt-3 opacity-80">
+          <!-- 18 delicate champagne/blush bars generated by JS -->
+        </div>
+        <div id="moodCaption" class="mood-caption">Soft · Romantic</div>
+      </div>
+
+      <!-- =================================================================
+           SCRUBBABLE PROGRESS BAR & TIME DISPLAY
+           ================================================================= -->
+      <div class="mb-5">
+        <div class="relative flex items-center">
+          <input
+            id="seekSlider"
+            type="range"
+            min="0"
+            max="100"
+            step="0.1"
+            value="0"
+            aria-label="Seek track progress"
+            class="luxury-range w-full h-4 z-10"
+          />
+          <!-- Custom Track Background & Gold Fill -->
+          <div class="absolute inset-x-0 h-[4px] rounded-full bg-espresso/10 pointer-events-none overflow-hidden">
+            <div
+              id="seekFill"
+              class="h-full w-0 bg-gradient-to-r from-blushDeep via-champagne to-espresso rounded-full transition-[width] duration-75"
+            ></div>
+          </div>
+        </div>
+        <div class="flex items-center justify-between text-[11px] font-medium text-taupe tabular-nums mt-1">
+          <span id="currentTimeEl">0:00</span>
+          <span id="statusHintEl" class="text-[10px] uppercase tracking-[0.16em] text-champagne font-semibold">
+            Ready
+          </span>
+          <span id="durationTimeEl">3:30</span>
+        </div>
+      </div>
+
+      <!-- =================================================================
+           PRIMARY TRANSPORT CONTROLS
+           ================================================================= -->
+      <div class="flex items-center justify-between gap-2 px-1 sm:px-3">
+        <!-- Shuffle Toggle -->
+        <button
+          id="shuffleBtn"
+          type="button"
+          title="Shuffle (S)"
+          aria-label="Toggle shuffle"
+          class="p-2.5 rounded-full text-taupe hover:text-espresso hover:bg-espresso/5 transition relative"
+        >
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M16 3h5v5M4 20L21 3M21 16v5h-5M15 15l6 6M4 4l5 5" />
+          </svg>
+          <span id="shuffleDot" class="hidden absolute bottom-1 left-1/2 -translate-x-1/2 w-1 h-1 rounded-full bg-champagne"></span>
+        </button>
+
+        <!-- Previous Track -->
+        <button
+          id="prevBtn"
+          type="button"
+          title="Previous track (←)"
+          aria-label="Previous track"
+          class="p-3 rounded-full text-espresso hover:bg-espresso/5 active:scale-95 transition"
+        >
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19 20L9 12l10-8v16zM5 19V5" />
+          </svg>
+        </button>
+
+        <!-- Hero Play / Pause Button -->
+        <button
+          id="playPauseBtn"
+          type="button"
+          title="Play / Pause (Space)"
+          aria-label="Play or pause"
+          class="w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-espresso text-ivory flex items-center justify-center shadow-lg shadow-espresso/20 hover:bg-espresso/90 hover:scale-[1.03] active:scale-95 transition-all duration-300 border border-champagne/40"
+        >
+          <!-- Play Icon -->
+          <svg id="playIcon" class="w-6 h-6 translate-x-0.5" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M8 5.14v13.72a1 1 0 001.5.86l11-6.86a1 1 0 000-1.72l-11-6.86a1 1 0 00-1.5.86z" />
+          </svg>
+          <!-- Pause Icon -->
+          <svg id="pauseIcon" class="w-6 h-6 hidden" viewBox="0 0 24 24" fill="currentColor">
+            <rect x="6" y="5" width="4" height="14" rx="1.5" />
+            <rect x="14" y="5" width="4" height="14" rx="1.5" />
+          </svg>
+        </button>
+
+        <!-- Next Track -->
+        <button
+          id="nextBtn"
+          type="button"
+          title="Next track (→)"
+          aria-label="Next track"
+          class="p-3 rounded-full text-espresso hover:bg-espresso/5 active:scale-95 transition"
+        >
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M5 4l10 8-10 8V4zM19 5v14" />
+          </svg>
+        </button>
+
+        <!-- Repeat Mode Toggle (Off -> All -> One) -->
+        <button
+          id="repeatBtn"
+          type="button"
+          title="Repeat mode (R)"
+          aria-label="Toggle repeat mode"
+          class="p-2.5 rounded-full text-taupe hover:text-espresso hover:bg-espresso/5 transition relative"
+        >
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M17 1l4 4-4 4" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 11V9a4 4 0 014-4h14" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M7 23l-4-4 4-4" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 13v2a4 4 0 01-4 4H3" />
+          </svg>
+          <span
+            id="repeatOneBadge"
+            class="hidden absolute -top-0.5 -right-0.5 w-3.5 h-3.5 rounded-full bg-champagne text-ivory text-[8px] font-bold flex items-center justify-center"
+          >
+            1
+          </span>
+          <span id="repeatDot" class="hidden absolute bottom-1 left-1/2 -translate-x-1/2 w-1 h-1 rounded-full bg-champagne"></span>
+        </button>
+      </div>
+
+      <!-- =================================================================
+           SECONDARY BAR: VOLUME CONTROL & PLAYLIST DRAWER TOGGLE
+           ================================================================= -->
+      <div class="flex items-center justify-between gap-4 mt-6 pt-4 border-t border-espresso/10">
+        <!-- Volume Control -->
+        <div class="flex items-center gap-2.5 flex-1 max-w-[180px]">
+          <button
+            id="muteBtn"
+            type="button"
+            title="Mute / Unmute (M)"
+            aria-label="Toggle mute"
+            class="p-1.5 rounded-full text-taupe hover:text-espresso transition"
+          >
+            <svg id="volHighIcon" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H2v6h4l5 4V5zM15.54 8.46a5 5 0 010 7.07M19.07 4.93a10 10 0 010 14.14" />
+            </svg>
+            <svg id="volMuteIcon" class="w-4 h-4 hidden text-blushDeep" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H2v6h4l5 4V5zM23 9l-6 6M17 9l6 6" />
+            </svg>
+          </button>
+
+          <div class="relative flex-1 flex items-center">
+            <input
+              id="volumeSlider"
+              type="range"
+              min="0"
+              max="1"
+              step="0.01"
+              value="0.82"
+              aria-label="Volume"
+              class="luxury-range w-full h-4 z-10"
+            />
+            <div class="absolute inset-x-0 h-[3.5px] rounded-full bg-espresso/10 pointer-events-none overflow-hidden">
+              <div id="volumeFill" class="h-full w-[82%] bg-champagne rounded-full"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tracklist Drawer Toggle -->
+        <button
+          id="playlistToggleBtn"
+          type="button"
+          title="Toggle playlist (L)"
+          aria-expanded="true"
+          class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-medium bg-white/75 hover:bg-white text-espresso border border-espresso/10 shadow-sm transition"
+        >
+          <svg class="w-3.5 h-3.5 text-champagne" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h10" />
+          </svg>
+          <span>Playlist</span>
+          <span id="trackCountBadge" class="text-[10px] px-1.5 py-0.2 rounded-full bg-blush/45 text-espresso font-semibold">
+            68
+          </span>
+        </button>
+      </div>
+
+      <!-- =================================================================
+           COLLAPSIBLE CURATED PLAYLIST DRAWER
+           ================================================================= -->
+      <div
+        id="playlistDrawer"
+        class="mt-4 pt-3 border-t border-espresso/10 overflow-hidden transition-all duration-500 max-h-[310px] opacity-100"
+      >
+        <!-- Search Input -->
+        <div class="relative mb-2.5">
+          <svg class="w-3.5 h-3.5 text-taupe absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <circle cx="11" cy="11" r="7" />
+            <path stroke-linecap="round" d="M20 20l-3.5-3.5" />
+          </svg>
+          <input
+            id="searchInput"
+            type="text"
+            placeholder="Filter songs or artists..."
+            class="w-full pl-8 pr-3 py-1.5 text-xs rounded-full bg-white/75 border border-espresso/10 text-espresso placeholder:text-taupe/70 focus:outline-none focus:border-champagne transition"
+          />
+        </div>
+
+        <!-- Scrollable Track Rows -->
+        <ul
+          id="playlistList"
+          class="luxury-scroll max-h-[235px] overflow-y-auto pr-1 space-y-1"
+        >
+          <!-- Dynamically populated by JS -->
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <!-- =====================================================================
+       COLLAPSED FLOATING MINI-DOCK BAR
+       ===================================================================== -->
+  <aside
+    id="collapsedDock"
+    aria-label="Minimized music player"
+    class="floating-dock-shell is-hidden fixed bottom-5 left-1/2 -translate-x-1/2 z-40 w-[94%] max-w-lg luxury-glass rounded-full p-2.5 pl-3 pr-3 flex items-center gap-3"
+  >
+    <!-- Mini Spinning Vinyl Disc -->
+    <button
+      id="dockDiscBtn"
+      type="button"
+      title="Expand turntable player (C)"
+      class="relative w-11 h-11 rounded-full bg-espresso shrink-0 flex items-center justify-center shadow-md border border-champagne/50 cursor-pointer group"
+    >
+      <div id="dockVinylSpin" class="w-full h-full rounded-full vinyl-spinning vinyl-paused flex items-center justify-center">
+        <div class="w-4 h-4 rounded-full bg-blush border border-champagne flex items-center justify-center">
+          <div class="w-1.5 h-1.5 rounded-full bg-ivory"></div>
+        </div>
+      </div>
+    </button>
+
+    <!-- Song & Artist Info -->
+    <div id="dockInfoArea" class="min-w-0 flex-1 cursor-pointer" title="Click to expand player">
+      <div class="flex items-center gap-1.5">
+        <span class="w-1.5 h-1.5 rounded-full bg-champagne shrink-0"></span>
+        <p id="dockTitle" class="font-serif text-base font-semibold text-espresso truncate leading-tight">
+          Back To You
+        </p>
+      </div>
+      <p id="dockArtist" class="text-[11px] text-taupe truncate">
+        Selena Gomez
+      </p>
+      <!-- Mini Progress Line -->
+      <div class="h-[2px] w-full bg-espresso/10 rounded-full overflow-hidden mt-1">
+        <div id="dockProgressFill" class="h-full w-0 bg-champagne rounded-full transition-[width] duration-100"></div>
+      </div>
+    </div>
+
+    <!-- Compact Transport Controls -->
+    <div class="flex items-center gap-1 shrink-0">
+      <button
+        id="dockPrevBtn"
+        type="button"
+        aria-label="Previous track"
+        class="p-2 rounded-full text-espresso hover:bg-espresso/5 transition"
+      >
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M19 20L9 12l10-8v16zM5 19V5" />
+        </svg>
+      </button>
+
+      <button
+        id="dockPlayPauseBtn"
+        type="button"
+        aria-label="Play or pause"
+        class="w-10 h-10 rounded-full bg-espresso text-ivory flex items-center justify-center shadow hover:bg-espresso/90 active:scale-95 transition"
+      >
+        <svg id="dockPlayIcon" class="w-4 h-4 translate-x-0.5" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M8 5.14v13.72a1 1 0 001.5.86l11-6.86a1 1 0 000-1.72l-11-6.86a1 1 0 00-1.5.86z" />
+        </svg>
+        <svg id="dockPauseIcon" class="w-4 h-4 hidden" viewBox="0 0 24 24" fill="currentColor">
+          <rect x="6" y="5" width="4" height="14" rx="1.5" />
+          <rect x="14" y="5" width="4" height="14" rx="1.5" />
+        </svg>
+      </button>
+
+      <button
+        id="dockNextBtn"
+        type="button"
+        aria-label="Next track"
+        class="p-2 rounded-full text-espresso hover:bg-espresso/5 transition"
+      >
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M5 4l10 8-10 8V4zM19 5v14" />
+        </svg>
+      </button>
+
+      <!-- Expand Turntable Button -->
+      <button
+        id="expandBtn"
+        type="button"
+        title="Expand vinyl player (C)"
+        aria-label="Expand player"
+        class="p-2 rounded-full text-taupe hover:text-espresso hover:bg-espresso/5 border border-espresso/10 ml-0.5 transition"
+      >
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7" />
+        </svg>
+      </button>
+    </div>
+  </aside>
+
+  <!-- Hidden HTML5 Audio Element for Real .m4a Playback -->
+  <audio id="audioEngine" preload="metadata" crossorigin="anonymous"></audio>
+
+  <!-- =====================================================================
+       APPLICATION LOGIC: SMOOTH FADES, VINYL PHYSICS, KEYBINDS & SYNTH FALLBACK
+       ===================================================================== -->
+  <script>
+    (function () {
+      /**
+       * Curated Tracklist mapped directly to the user's cleaned `audio/*.m4a` files.
+       * When hosted alongside `./audio/`, each file plays natively with faststart streaming.
+       * If `./audio/` is unavailable (e.g. standalone preview), a warm luxury ambient Rhodes
+       * synthesizer plays automatically so every animation, fade, and keybind works out of the box.
+       */
+      const DEFAULT_TRACKS = [
+        {"artist": "Ariana Grande", "title": "7 rings", "file": "Ariana Grande - 7 rings.m4a", "duration": 0},
+        {"artist": "Ariana Grande", "title": "Everyday ft. Future", "file": "Ariana Grande - Everyday ft. Future.m4a", "duration": 0},
+        {"artist": "Ariana Grande", "title": "God is a woman", "file": "Ariana Grande - God is a woman.m4a", "duration": 0},
+        {"artist": "Ariana Grande", "title": "hate that i made you love me", "file": "Ariana Grande - hate that i made you love me.m4a", "duration": 0},
+        {"artist": "Ariana Grande", "title": "Into You", "file": "Ariana Grande - Into You.m4a", "duration": 0},
+        {"artist": "Ariana Grande", "title": "no tears left to cry", "file": "Ariana Grande - no tears left to cry.m4a", "duration": 0},
+        {"artist": "Ariana Grande", "title": "One Last Time", "file": "Ariana Grande - One Last Time.m4a", "duration": 0},
+        {"artist": "Ariana Grande", "title": "past life", "file": "Ariana Grande - past life.m4a", "duration": 0},
+        {"artist": "Ariana Grande", "title": "positions", "file": "Ariana Grande - positions.m4a", "duration": 0},
+        {"artist": "Ariana Grande", "title": "Santa Tell Me", "file": "Ariana Grande - Santa Tell Me.m4a", "duration": 0},
+        {"artist": "Ariana Grande", "title": "thank u, next", "file": "Ariana Grande - thank u, next.m4a", "duration": 0},
+        {"artist": "Ariana Grande ft. Nicki Minaj", "title": "Side To Side", "file": "Ariana Grande ft. Nicki Minaj - Side To Side.m4a", "duration": 0},
+        {"artist": "Arizona Zervas", "title": "ROXANNE", "file": "Arizona Zervas - ROXANNE.m4a", "duration": 0},
+        {"artist": "Bruno Mars", "title": "24K Magic", "file": "Bruno Mars - 24K Magic.m4a", "duration": 0},
+        {"artist": "Bruno Mars", "title": "Finesse (Remix) (feat. Cardi B)", "file": "Bruno Mars - Finesse (Remix) (feat. Cardi B).m4a", "duration": 0},
+        {"artist": "Bruno Mars", "title": "I Just Might", "file": "Bruno Mars - I Just Might.m4a", "duration": 0},
+        {"artist": "Bruno Mars", "title": "It Will Rain", "file": "Bruno Mars - It Will Rain.m4a", "duration": 0},
+        {"artist": "Bruno Mars", "title": "Just the Way You Are", "file": "Bruno Mars - Just the Way You Are.m4a", "duration": 0},
+        {"artist": "Bruno Mars", "title": "Risk It All", "file": "Bruno Mars - Risk It All.m4a", "duration": 0},
+        {"artist": "Bruno Mars", "title": "Talking to the Moon", "file": "Bruno Mars - Talking to the Moon.m4a", "duration": 0},
+        {"artist": "Bruno Mars", "title": "When I Was Your Man", "file": "Bruno Mars - When I Was Your Man.m4a", "duration": 0},
+        {"artist": "Conan Gray", "title": "Heather", "file": "Conan Gray - Heather.m4a", "duration": 0},
+        {"artist": "Daniel Caesar", "title": "Always", "file": "Daniel Caesar - Always.m4a", "duration": 0},
+        {"artist": "Daniel Caesar", "title": "Superpowers", "file": "Daniel Caesar - Superpowers.m4a", "duration": 0},
+        {"artist": "Daniel Caesar", "title": "Who Knows", "file": "Daniel Caesar - Who Knows.m4a", "duration": 0},
+        {"artist": "Doja Cat", "title": "Been Like This", "file": "Doja Cat - Been Like This.m4a", "duration": 0},
+        {"artist": "Doja Cat", "title": "Demons", "file": "Doja Cat - Demons.m4a", "duration": 0},
+        {"artist": "Doja Cat", "title": "Freak", "file": "Doja Cat - Freak.m4a", "duration": 0},
+        {"artist": "Doja Cat", "title": "Got It Like That (feat. Ice Spice)", "file": "Doja Cat - Got It Like That (feat. Ice Spice).m4a", "duration": 0},
+        {"artist": "Doja Cat", "title": "Need to Know", "file": "Doja Cat - Need to Know.m4a", "duration": 0},
+        {"artist": "Doja Cat", "title": "Paint The Town Red", "file": "Doja Cat - Paint The Town Red.m4a", "duration": 0},
+        {"artist": "Doja Cat", "title": "So High", "file": "Doja Cat - So High.m4a", "duration": 0},
+        {"artist": "Doja Cat", "title": "Streets", "file": "Doja Cat - Streets.m4a", "duration": 0},
+        {"artist": "Doja Cat, The Weeknd", "title": "You Right", "file": "Doja Cat, The Weeknd - You Right.m4a", "duration": 0},
+        {"artist": "Drake", "title": "Fair Trade ft. Travis Scott", "file": "Drake - Fair Trade ft. Travis Scott.m4a", "duration": 0},
+        {"artist": "Harry Styles", "title": "Adore You", "file": "Harry Styles - Adore You.m4a", "duration": 0},
+        {"artist": "Harry Styles", "title": "As It Was", "file": "Harry Styles - As It Was.m4a", "duration": 0},
+        {"artist": "Harry Styles", "title": "Coming Up Roses", "file": "Harry Styles - Coming Up Roses.m4a", "duration": 0},
+        {"artist": "Harry Styles", "title": "Golden", "file": "Harry Styles - Golden.m4a", "duration": 0},
+        {"artist": "Harry Styles", "title": "Watermelon Sugar", "file": "Harry Styles - Watermelon Sugar.m4a", "duration": 0},
+        {"artist": "Birthday Collection", "title": "In Love With Someone (feat. Maika)", "file": "In Love With Someone (feat. Maika).m4a", "duration": 0},
+        {"artist": "Jack Harlow", "title": "Just Us feat. Doja Cat", "file": "Jack Harlow - Just Us feat. Doja Cat.m4a", "duration": 0},
+        {"artist": "Lady Gaga, Bruno Mars", "title": "Die With A Smile", "file": "Lady Gaga, Bruno Mars - Die With A Smile.m4a", "duration": 0},
+        {"artist": "Megan Thee Stallion", "title": "Anxiety", "file": "Megan Thee Stallion - Anxiety.m4a", "duration": 0},
+        {"artist": "Michael Jackson", "title": "Liberian Girl", "file": "Michael Jackson - Liberian Girl.m4a", "duration": 0},
+        {"artist": "NEIKED, Mae Muller, Polo G", "title": "Better Days", "file": "NEIKED, Mae Muller, Polo G - Better Days.m4a", "duration": 0},
+        {"artist": "Nessa Barrett", "title": "girl in new york", "file": "Nessa Barrett - girl in new york.m4a", "duration": 0},
+        {"artist": "Sade", "title": "By Your Side", "file": "Sade - By Your Side.m4a", "duration": 0},
+        {"artist": "Sade", "title": "Is It A Crime", "file": "Sade - Is It A Crime.m4a", "duration": 0},
+        {"artist": "Sade", "title": "Kiss Of Life", "file": "Sade - Kiss Of Life.m4a", "duration": 0},
+        {"artist": "Sade", "title": "Like a Tattoo", "file": "Sade - Like a Tattoo.m4a", "duration": 0},
+        {"artist": "Sade", "title": "No Ordinary Love", "file": "Sade - No Ordinary Love.m4a", "duration": 0},
+        {"artist": "Sade", "title": "Paradise", "file": "Sade - Paradise.m4a", "duration": 0},
+        {"artist": "Sade", "title": "Pearls", "file": "Sade - Pearls.m4a", "duration": 0},
+        {"artist": "Sade", "title": "Smooth Operator", "file": "Sade - Smooth Operator.m4a", "duration": 0},
+        {"artist": "Sade", "title": "The Sweetest Taboo", "file": "Sade - The Sweetest Taboo.m4a", "duration": 0},
+        {"artist": "Selena Gomez", "title": "Back To You", "file": "Selena Gomez - Back To You.m4a", "duration": 0},
+        {"artist": "Stacey Ryan", "title": "Fall In Love Alone", "file": "Stacey Ryan - Fall In Love Alone.m4a", "duration": 0},
+        {"artist": "Tate McRae", "title": "she's all i wanna be", "file": "Tate McRae - she's all i wanna be.m4a", "duration": 0},
+        {"artist": "The Neighbourhood", "title": "Sweater Weather", "file": "The Neighbourhood - Sweater Weather.m4a", "duration": 0},
+        {"artist": "The Weeknd", "title": "Call Out My Name", "file": "The Weeknd - Call Out My Name.m4a", "duration": 0},
+        {"artist": "The Weeknd", "title": "Hong Kong (feat. 王菲季候風)", "file": "The Weeknd - Hong Kong (feat. 王菲季候風).m4a", "duration": 0},
+        {"artist": "The Weeknd", "title": "Is There Someone Else", "file": "The Weeknd - Is There Someone Else.m4a", "duration": 0},
+        {"artist": "The Weeknd", "title": "Often", "file": "The Weeknd - Often.m4a", "duration": 0},
+        {"artist": "The Weeknd", "title": "The Hills", "file": "The Weeknd - The Hills.m4a", "duration": 0},
+        {"artist": "The Weeknd & Ariana Grande", "title": "Save Your Tears", "file": "The Weeknd & Ariana Grande - Save Your Tears.m4a", "duration": 0},
+        {"artist": "The Weeknd, Ariana Grande", "title": "Die For You (Remix _ Lyric Video)", "file": "The Weeknd, Ariana Grande - Die For You (Remix _ Lyric Video).m4a", "duration": 0},
+        {"artist": "The Weeknd, JENNIE & Lily Rose Depp", "title": "One Of The Girls", "file": "The Weeknd, JENNIE & Lily Rose Depp - One Of The Girls.m4a", "duration": 0},
+        {"artist": "The Weeknd, Playboi Carti", "title": "Timeless", "file": "The Weeknd, Playboi Carti - Timeless.m4a", "duration": 0},
+        {"artist": "같이 듣자 Ted Fresco, Sushisingz, Isaiah Mendiola", "title": "I'm in Love", "file": "같이 듣자 Ted Fresco, Sushisingz, Isaiah Mendiola - I'm in Love.m4a", "duration": 0}
+      ];
+
+      // =====================================================================
+      // DOM REFERENCES
+      // =====================================================================
+      const audioEl = document.getElementById("audioEngine");
+      const expandedPlayer = document.getElementById("expandedPlayer");
+      const collapsedDock = document.getElementById("collapsedDock");
+      const vinylDisc = document.getElementById("vinylDisc");
+      const vinylAura = document.getElementById("vinylAura");
+      const tonearm = document.getElementById("tonearm");
+      const trackMetaBlock = document.getElementById("trackMetaBlock");
+
+      const vinylLabelTitle = document.getElementById("vinylLabelTitle");
+      const vinylLabelArtist = document.getElementById("vinylLabelArtist");
+      const trackTitleEl = document.getElementById("trackTitle");
+      const trackArtistEl = document.getElementById("trackArtist");
+
+      const dockVinylSpin = document.getElementById("dockVinylSpin");
+      const dockTitleEl = document.getElementById("dockTitle");
+      const dockArtistEl = document.getElementById("dockArtist");
+      const dockProgressFill = document.getElementById("dockProgressFill");
+
+      const playPauseBtn = document.getElementById("playPauseBtn");
+      const playIcon = document.getElementById("playIcon");
+      const pauseIcon = document.getElementById("pauseIcon");
+      const dockPlayPauseBtn = document.getElementById("dockPlayPauseBtn");
+      const dockPlayIcon = document.getElementById("dockPlayIcon");
+      const dockPauseIcon = document.getElementById("dockPauseIcon");
+
+      const prevBtn = document.getElementById("prevBtn");
+      const nextBtn = document.getElementById("nextBtn");
+      const dockPrevBtn = document.getElementById("dockPrevBtn");
+      const dockNextBtn = document.getElementById("dockNextBtn");
+
+      const shuffleBtn = document.getElementById("shuffleBtn");
+      const shuffleDot = document.getElementById("shuffleDot");
+      const repeatBtn = document.getElementById("repeatBtn");
+      const repeatOneBadge = document.getElementById("repeatOneBadge");
+      const repeatDot = document.getElementById("repeatDot");
+
+      const seekSlider = document.getElementById("seekSlider");
+      const seekFill = document.getElementById("seekFill");
+      const currentTimeEl = document.getElementById("currentTimeEl");
+      const durationTimeEl = document.getElementById("durationTimeEl");
+      const statusHintEl = document.getElementById("statusHintEl");
+
+      const volumeSlider = document.getElementById("volumeSlider");
+      const volumeFill = document.getElementById("volumeFill");
+      const muteBtn = document.getElementById("muteBtn");
+      const volHighIcon = document.getElementById("volHighIcon");
+      const volMuteIcon = document.getElementById("volMuteIcon");
+
+      const collapseBtn = document.getElementById("collapseBtn");
+      const expandBtn = document.getElementById("expandBtn");
+      const dockDiscBtn = document.getElementById("dockDiscBtn");
+      const dockInfoArea = document.getElementById("dockInfoArea");
+
+      const playlistToggleBtn = document.getElementById("playlistToggleBtn");
+      const playlistDrawer = document.getElementById("playlistDrawer");
+      const playlistList = document.getElementById("playlistList");
+      const searchInput = document.getElementById("searchInput");
+      const trackCountBadge = document.getElementById("trackCountBadge");
+      const folderInput = document.getElementById("folderInput");
+      const audioModeText = document.getElementById("audioModeText");
+
+      const nowPlayingToast = document.getElementById("nowPlayingToast");
+      const toastBadge = document.getElementById("toastBadge");
+      const toastTrackIndex = document.getElementById("toastTrackIndex");
+      const toastTitle = document.getElementById("toastTitle");
+      const toastArtist = document.getElementById("toastArtist");
+      const toastTimerFill = document.getElementById("toastTimerFill");
+      const toastMiniDisc = document.getElementById("toastMiniDisc");
+      const closeToastBtn = document.getElementById("closeToastBtn");
+
+      const miniVisualizer = document.getElementById("miniVisualizer");
+
+      // =====================================================================
+      // PLAYER STATE
+      // =====================================================================
+      let tracks = [...DEFAULT_TRACKS];
+      let currentIndex = 0;
+      let isPlaying = false;
+      let isCollapsed = false;
+      let isPlaylistOpen = true;
+      let isShuffle = false;
+      let repeatMode = "all"; // "off" | "all" | "one"
+      let masterVolume = 0.82;
+      let isMuted = false;
+      let isTransitioning = false;
+      let toastTimeout = null;
+      let fadeAnimationId = null;
+
+      // Ambient Synth Fallback State (used when ./audio/ isn't present)
+      let useSynthFallback = false;
+      let audioCtx = null;
+      let synthMasterGain = null;
+      let synthTimer = null;
+      let synthElapsed = 0;
+      let synthInterval = null;
+
+      // Create 18 delicate visualizer bars
+      const VIS_BARS = [];
+      for (let i = 0; i < 18; i++) {
+        const bar = document.createElement("span");
+        bar.className = "w-[2.5px] rounded-full transition-all duration-150";
+        bar.style.height = "3px";
+        bar.style.backgroundColor = i % 2 === 0 ? "#C6A87C" : "#D5A3A8";
+        miniVisualizer.appendChild(bar);
+        VIS_BARS.push(bar);
+      }
+
+      // =====================================================================
+      // HELPER FUNCTIONS
+      // =====================================================================
+      function formatTime(sec) {
+        if (!Number.isFinite(sec) || sec < 0) return "0:00";
+        const m = Math.floor(sec / 60);
+        const s = Math.floor(sec % 60);
+        return `${m}:${s < 10 ? "0" : ""}${s}`;
+      }
+
+      function parseFilenameToMeta(filename) {
+        const clean = filename.replace(/\.[^/.]+$/, "");
+        if (clean.includes(" - ")) {
+          const [artist, ...rest] = clean.split(" - ");
+          return { artist: artist.trim(), title: rest.join(" - ").trim() };
+        }
+        return { artist: "Birthday Collection", title: clean };
+      }
+
+
+      const moodCaption = document.getElementById("moodCaption");
+      const MOODS = {
+        dreamy:{label:"Dreamy · Weightless",bg:"#e9e8f2",a:"rgba(174,166,218,.48)",b:"rgba(217,190,218,.38)",accent:"#8e83bd",accent2:"#d6c5e8",ink:"#302b43",speed:"24s"},
+        romantic:{label:"Soft · Romantic",bg:"#faf0f0",a:"rgba(235,178,190,.48)",b:"rgba(218,188,151,.34)",accent:"#bd8496",accent2:"#f0cbd2",ink:"#49323b",speed:"22s"},
+        golden:{label:"Golden · Feel-good",bg:"#fbf1dc",a:"rgba(247,196,103,.48)",b:"rgba(233,147,89,.30)",accent:"#bf873c",accent2:"#f4d28f",ink:"#49351e",speed:"15s"},
+        velvet:{label:"Velvet · Late night",bg:"#211c2c",a:"rgba(120,78,151,.52)",b:"rgba(177,83,117,.34)",accent:"#c18bb8",accent2:"#8061a6",ink:"#f4eaf5",speed:"19s"},
+        electric:{label:"Electric · Unfiltered",bg:"#171e2d",a:"rgba(53,129,184,.50)",b:"rgba(179,72,135,.34)",accent:"#67c8df",accent2:"#b46bb7",ink:"#eef7ff",speed:"11s"},
+        blue:{label:"Blue hour · Reflective",bg:"#e7edf2",a:"rgba(117,158,190,.42)",b:"rgba(169,144,180,.30)",accent:"#648ca9",accent2:"#c3d3e1",ink:"#263746",speed:"26s"},
+        soul:{label:"Soul · Slow burn",bg:"#eee7df",a:"rgba(174,129,103,.40)",b:"rgba(195,164,119,.34)",accent:"#9b735d",accent2:"#d9bda3",ink:"#3d2e27",speed:"28s"},
+        playful:{label:"Playful · Bright side",bg:"#f7eee1",a:"rgba(248,174,117,.46)",b:"rgba(232,130,157,.32)",accent:"#d17d69",accent2:"#f2c3a5",ink:"#49332e",speed:"13s"}
+      };
+      function chooseMood(track){
+        const t=(track.artist+" "+track.title).toLowerCase();
+        if(/weeknd|often|the hills|demons|freak|one of the girls|timeless|sweater weather|roxanne/.test(t))return "velvet";
+        if(/need to know|paint the town|24k magic|finesse|side to side|just us|anxiety|got it like that/.test(t))return "electric";
+        if(/sade|daniel caesar|liberian girl|who knows|always|superpowers|is it a crime|no ordinary love|like a tattoo|pearls/.test(t))return "soul";
+        if(/heather|call out my name|it will rain|when i was your man|girl in new york|hate that i made you love me|one last time/.test(t))return "blue";
+        if(/adore you|golden|watermelon sugar|as it was|better days|i just might|paradise|kiss of life|smooth operator|sweetest taboo/.test(t))return "golden";
+        if(/into you|positions|7 rings|everyday|god is a woman|thank u, next|save your tears|die for you|back to you|fall in love alone|just the way you are|die with a smile|by your side/.test(t))return "romantic";
+        if(/so high|past life|talking to the moon|coming up roses|santa tell me|in love/.test(t))return "dreamy";
+        return "playful";
+      }
+      function applyMood(track){
+        const m=MOODS[chooseMood(track)],r=document.documentElement;
+        r.style.setProperty("--mood-bg",m.bg);r.style.setProperty("--mood-glow-a",m.a);r.style.setProperty("--mood-glow-b",m.b);
+        r.style.setProperty("--mood-accent",m.accent);r.style.setProperty("--mood-accent-2",m.accent2);r.style.setProperty("--mood-ink",m.ink);r.style.setProperty("--mood-speed",m.speed);
+        if(moodCaption)moodCaption.textContent=m.label;
+        VIS_BARS.forEach((b,i)=>b.style.backgroundColor=i%3===0?m.accent2:m.accent);
+      }
+      let analyser=null,analyserData=null,audioSourceNode=null;
+      function connectAudioAnalyser(){
+        if(analyser)return;
+        try{
+          const Ctx=window.AudioContext||window.webkitAudioContext;if(!Ctx)return;
+          if(!audioCtx)audioCtx=new Ctx();
+          audioSourceNode=audioCtx.createMediaElementSource(audioEl);
+          analyser=audioCtx.createAnalyser();analyser.fftSize=128;analyser.smoothingTimeConstant=.82;
+          analyserData=new Uint8Array(analyser.frequencyBinCount);
+          audioSourceNode.connect(analyser);analyser.connect(audioCtx.destination);
+          if(audioCtx.state==="suspended")audioCtx.resume();
+        }catch(err){console.warn("Live spectrum analysis unavailable; keeping the animated visualizer.",err);}
+      }
+
+      // =====================================================================
+      // LUXURY "NOW PLAYING" TOAST NOTIFICATION
+      // =====================================================================
+      function showNowPlayingToast(track, label = "Now Playing") {
+        clearTimeout(toastTimeout);
+
+        toastBadge.textContent = label;
+        toastTrackIndex.textContent = `${String(currentIndex + 1).padStart(2, "0")} / ${String(tracks.length).padStart(2, "0")}`;
+        toastTitle.textContent = track.title;
+        toastArtist.textContent = track.artist;
+
+        // Reset shimmer progress bar cleanly
+        toastTimerFill.style.transition = "none";
+        toastTimerFill.style.transform = "scaleX(1)";
+        void toastTimerFill.offsetWidth; // Force reflow
+        toastTimerFill.style.transition = "transform 3.8s linear";
+        toastTimerFill.style.transform = "scaleX(0)";
+
+        toastMiniDisc.classList.remove("vinyl-paused");
+        nowPlayingToast.classList.remove("toast-hidden");
+
+        toastTimeout = setTimeout(() => {
+          nowPlayingToast.classList.add("toast-hidden");
+        }, 3900);
+      }
+
+      closeToastBtn.addEventListener("click", () => {
+        clearTimeout(toastTimeout);
+        nowPlayingToast.classList.add("toast-hidden");
+      });
+
+      // =====================================================================
+      // SOFT GAIN ENVELOPE (SILKY FADE-IN & FADE-OUT BETWEEN TRACKS)
+      // =====================================================================
+      function fadeVolumeTo(targetVol, durationMs = 340) {
+        cancelAnimationFrame(fadeAnimationId);
+        return new Promise((resolve) => {
+          const startVol = useSynthFallback
+            ? (synthMasterGain ? synthMasterGain.gain.value : 0)
+            : audioEl.volume;
+          const startTime = performance.now();
+
+          function step(now) {
+            const elapsed = now - startTime;
+            const progress = Math.min(elapsed / durationMs, 1);
+            // Smooth easeInOutSine curve
+            const eased = -(Math.cos(Math.PI * progress) - 1) / 2;
+            const nextVol = Math.max(0, Math.min(1, startVol + (targetVol - startVol) * eased));
+
+            if (useSynthFallback && synthMasterGain && audioCtx) {
+              synthMasterGain.gain.setTargetAtTime(nextVol * 0.24, audioCtx.currentTime, 0.02);
+            } else {
+              audioEl.volume = nextVol;
+            }
+
+            if (progress < 1) {
+              fadeAnimationId = requestAnimationFrame(step);
+            } else {
+              resolve();
+            }
+          }
+          fadeAnimationId = requestAnimationFrame(step);
+        });
+      }
+
+      // =====================================================================
+      // WARM AMBIENT RHODES / MUSIC-BOX FALLBACK SYNTHESIZER
+      // (Activates seamlessly if ./audio/*.m4a isn't hosted in preview)
+      // =====================================================================
+      function ensureAudioContext() {
+        if (!audioCtx) {
+          const Ctx = window.AudioContext || window.webkitAudioContext;
+          audioCtx = new Ctx();
+          synthMasterGain = audioCtx.createGain();
+          synthMasterGain.gain.value = 0;
+          synthMasterGain.connect(audioCtx.destination);
+        }
+        if (audioCtx.state === "suspended") {
+          audioCtx.resume();
+        }
+      }
+
+      function stopSynthEngine() {
+        clearInterval(synthTimer);
+        clearInterval(synthInterval);
+        synthTimer = null;
+        synthInterval = null;
+      }
+
+      function startSynthEngine(track) {
+        ensureAudioContext();
+        stopSynthEngine();
+        useSynthFallback = true;
+        audioModeText.textContent = "Ambient Preview";
+        statusHintEl.textContent = "Silk Preview";
+
+        // Generate a warm, unique chord progression seeded by the track title
+        const seed = track.title.split("").reduce((acc, c) => acc + c.charCodeAt(0), 0);
+        const scales = [
+          [261.63, 329.63, 392.00, 493.88, 587.33], // Cmaj9
+          [220.00, 261.63, 329.63, 392.00, 493.88], // Am9
+          [174.61, 220.00, 261.63, 329.63, 392.00], // Fmaj9
+          [196.00, 246.94, 293.66, 349.23, 440.00], // G13
+        ];
+        let stepIdx = seed % scales.length;
+
+        const playWarmChord = () => {
+          if (!isPlaying || !audioCtx) return;
+          const chord = scales[stepIdx % scales.length];
+          stepIdx++;
+          const now = audioCtx.currentTime;
+
+          chord.forEach((freq, idx) => {
+            const osc = audioCtx.createOscillator();
+            const noteGain = audioCtx.createGain();
+            const filter = audioCtx.createBiquadFilter();
+
+            osc.type = idx === 0 ? "sine" : "triangle";
+            osc.frequency.setValueAtTime(freq, now + idx * 0.06);
+
+            filter.type = "lowpass";
+            filter.frequency.setValueAtTime(920, now);
+
+            noteGain.gain.setValueAtTime(0.0001, now + idx * 0.06);
+            noteGain.gain.linearRampToValueAtTime(0.16 / chord.length, now + idx * 0.06 + 0.18);
+            noteGain.gain.exponentialRampToValueAtTime(0.0001, now + 2.6);
+
+            osc.connect(filter);
+            filter.connect(noteGain);
+            noteGain.connect(synthMasterGain);
+
+            osc.start(now + idx * 0.06);
+            osc.stop(now + 2.7);
+          });
+        };
+
+        playWarmChord();
+        synthTimer = setInterval(playWarmChord, 2400);
+
+        const totalDur = track.duration || 195;
+        synthInterval = setInterval(() => {
+          if (!isPlaying) return;
+          synthElapsed += 0.25;
+          if (synthElapsed >= totalDur) {
+            handleTrackEnded();
+            return;
+          }
+          updateProgressUI(synthElapsed, totalDur);
+        }, 250);
+      }
+
+      // =====================================================================
+      // UI SYNC: VINYL, TONEARM, BUTTONS & PLAYLIST
+      // =====================================================================
+      function syncPlaybackVisuals(playing) {
+        isPlaying = playing;
+
+        // Vinyl disc rotation
+        if (playing) {
+          vinylDisc.classList.remove("vinyl-paused");
+          dockVinylSpin.classList.remove("vinyl-paused");
+          vinylAura.classList.add("vinyl-aura");
+          tonearm.classList.remove("is-switching");
+          tonearm.classList.add("is-playing");
+          statusHintEl.textContent = useSynthFallback ? "Silk Preview" : "Playing";
+        } else {
+          vinylDisc.classList.add("vinyl-paused");
+          dockVinylSpin.classList.add("vinyl-paused");
+          vinylAura.classList.remove("vinyl-aura");
+          tonearm.classList.remove("is-playing");
+          statusHintEl.textContent = "Paused";
+        }
+
+        // Play / Pause icons (Expanded & Dock)
+        playIcon.classList.toggle("hidden", playing);
+        pauseIcon.classList.toggle("hidden", !playing);
+        dockPlayIcon.classList.toggle("hidden", playing);
+        dockPauseIcon.classList.toggle("hidden", !playing);
+
+        // Update active equalizer in playlist
+        document.querySelectorAll(".playlist-eq").forEach((el) => {
+          el.classList.toggle("eq-paused", !playing);
+        });
+      }
+
+      function updateTrackMetadataUI(track) {
+        applyMood(track);
+        trackMetaBlock.classList.add("track-fade-enter");
+        setTimeout(() => {
+          trackTitleEl.textContent = track.title;
+          trackArtistEl.textContent = track.artist;
+          vinylLabelTitle.textContent = track.title;
+          vinylLabelArtist.textContent = track.artist;
+          dockTitleEl.textContent = track.title;
+          dockArtistEl.textContent = track.artist;
+          durationTimeEl.textContent = formatTime(track.duration || 0);
+          trackMetaBlock.classList.remove("track-fade-enter");
+        }, 160);
+      }
+
+      function updateProgressUI(current, duration) {
+        const pct = duration > 0 ? Math.min(100, (current / duration) * 100) : 0;
+        seekSlider.value = pct;
+        seekFill.style.width = `${pct}%`;
+        dockProgressFill.style.width = `${pct}%`;
+        currentTimeEl.textContent = formatTime(current);
+        if (duration > 0) {
+          durationTimeEl.textContent = formatTime(duration);
+        }
+      }
+
+      // =====================================================================
+      // TRACK LOADING & PLAYBACK WITH PRE-SONG NEEDLE-DROP TRANSITION
+      // =====================================================================
+      async function loadAndPlayTrack(index, autoPlay = true, toastReason = "Now Playing") {
+        if (isTransitioning || tracks.length === 0) return;
+        isTransitioning = true;
+
+        // 1. Softly fade out outgoing track & lift tonearm slightly
+        if (isPlaying) {
+          tonearm.classList.remove("is-playing");
+          tonearm.classList.add("is-switching");
+          await fadeVolumeTo(0, 320);
+        }
+
+        stopSynthEngine();
+        audioEl.pause();
+
+        currentIndex = (index + tracks.length) % tracks.length;
+        const track = tracks[currentIndex];
+        synthElapsed = 0;
+
+        updateTrackMetadataUI(track);
+        updateProgressUI(0, track.duration || 0);
+        renderPlaylist(searchInput.value);
+
+        if (!autoPlay) {
+          syncPlaybackVisuals(false);
+          isTransitioning = false;
+          return;
+        }
+
+        showNowPlayingToast(track, toastReason);
+
+        const targetVol = isMuted ? 0 : masterVolume;
+        const srcUrl = track.objectUrl || `./audio/${encodeURIComponent(track.file)}`;
+
+        try {
+          useSynthFallback = false;
+          connectAudioAnalyser();
+          audioEl.volume = 0;
+          audioEl.src = srcUrl;
+          await audioEl.play();
+          audioModeText.textContent = track.objectUrl ? "Local Folder" : "audio/*.m4a";
+          syncPlaybackVisuals(true);
+          await fadeVolumeTo(targetVol, 480);
+        } catch (err) {
+          // Graceful fallback to lush ambient synth if ./audio/ isn't present
+          startSynthEngine(track);
+          syncPlaybackVisuals(true);
+          await fadeVolumeTo(targetVol, 480);
+        }
+
+        isTransitioning = false;
+      }
+
+      async function togglePlayPause() {
+        if (tracks.length === 0) return;
+
+        if (isPlaying) {
+          // Smooth pause fade-out
+          await fadeVolumeTo(0, 260);
+          if (useSynthFallback) {
+            stopSynthEngine();
+          } else {
+            audioEl.pause();
+          }
+          syncPlaybackVisuals(false);
+        } else {
+          const track = tracks[currentIndex];
+          const targetVol = isMuted ? 0 : masterVolume;
+
+          // If first start (no src yet), run full load + toast
+          if (!audioEl.src && !useSynthFallback) {
+            await loadAndPlayTrack(currentIndex, true, "Now Playing");
+            return;
+          }
+
+          showNowPlayingToast(track, "Resuming");
+          if (useSynthFallback) {
+            startSynthEngine(track);
+            syncPlaybackVisuals(true);
+            await fadeVolumeTo(targetVol, 380);
+          } else {
+            try {
+              audioEl.volume = 0;
+              await audioEl.play();
+              syncPlaybackVisuals(true);
+              await fadeVolumeTo(targetVol, 380);
+            } catch (_) {
+              startSynthEngine(track);
+              syncPlaybackVisuals(true);
+              await fadeVolumeTo(targetVol, 380);
+            }
+          }
+        }
+      }
+
+      function playNext(manual = false) {
+        if (tracks.length === 0) return;
+        let nextIdx;
+        if (isShuffle && tracks.length > 1) {
+          do {
+            nextIdx = Math.floor(Math.random() * tracks.length);
+          } while (nextIdx === currentIndex);
+        } else {
+          nextIdx = (currentIndex + 1) % tracks.length;
+        }
+        loadAndPlayTrack(nextIdx, true, manual ? "Up Next" : "Now Playing");
+      }
+
+      function playPrev() {
+        if (tracks.length === 0) return;
+        const elapsed = useSynthFallback ? synthElapsed : audioEl.currentTime;
+        if (elapsed > 4) {
+          seekToSeconds(0);
+          return;
+        }
+        const prevIdx = (currentIndex - 1 + tracks.length) % tracks.length;
+        loadAndPlayTrack(prevIdx, true, "Previous Track");
+      }
+
+      function handleTrackEnded() {
+        if (repeatMode === "one") {
+          seekToSeconds(0);
+          loadAndPlayTrack(currentIndex, true, "Replaying");
+        } else if (repeatMode === "all" || currentIndex < tracks.length - 1 || isShuffle) {
+          playNext(false);
+        } else {
+          syncPlaybackVisuals(false);
+        }
+      }
+
+      function seekToSeconds(sec) {
+        const dur = useSynthFallback ? (tracks[currentIndex]?.duration || 195) : (audioEl.duration || 0);
+        if (dur <= 0) return;
+        const clamped = Math.max(0, Math.min(dur, sec));
+        if (useSynthFallback) {
+          synthElapsed = clamped;
+        } else {
+          audioEl.currentTime = clamped;
+        }
+        updateProgressUI(clamped, dur);
+      }
+
+      // =====================================================================
+      // COLLAPSE / EXPAND STATE MORPHING
+      // =====================================================================
+      function setCollapsed(collapse) {
+        isCollapsed = collapse;
+        if (collapse) {
+          expandedPlayer.classList.add("is-collapsed");
+          collapsedDock.classList.remove("is-hidden");
+        } else {
+          collapsedDock.classList.add("is-hidden");
+          expandedPlayer.classList.remove("is-collapsed");
+        }
+      }
+
+      // =====================================================================
+      // RENDER CURATED PLAYLIST DRAWER
+      // =====================================================================
+      function renderPlaylist(filterText = "") {
+        const query = filterText.trim().toLowerCase();
+        playlistList.innerHTML = "";
+        let visibleCount = 0;
+
+        tracks.forEach((track, idx) => {
+          if (
+            query &&
+            !track.title.toLowerCase().includes(query) &&
+            !track.artist.toLowerCase().includes(query)
+          ) {
+            return;
+          }
+          visibleCount++;
+          const isCurrent = idx === currentIndex;
+
+          const li = document.createElement("li");
+          li.className = `group flex items-center justify-between gap-3 px-3 py-2 rounded-xl cursor-pointer transition ${
+            isCurrent
+              ? "bg-blush/40 border border-champagne/40 shadow-sm"
+              : "hover:bg-white/75 border border-transparent"
+          }`;
+
+          li.innerHTML = `
+            <div class="flex items-center gap-2.5 min-w-0">
+              <div class="w-5 flex items-center justify-center shrink-0">
+                ${
+                  isCurrent
+                    ? `<div class="playlist-eq ${isPlaying ? "" : "eq-paused"} flex items-end gap-[2px] h-3.5">
+                         <span class="eq-bar"></span>
+                         <span class="eq-bar"></span>
+                         <span class="eq-bar"></span>
+                       </div>`
+                    : `<span class="text-[11px] font-medium text-taupe tabular-nums group-hover:text-espresso">${String(idx + 1).padStart(2, "0")}</span>`
+                }
+              </div>
+              <div class="min-w-0">
+                <p class="text-xs font-semibold text-espresso truncate ${isCurrent ? "text-espresso" : ""}">
+                  ${track.title}
+                </p>
+                <p class="text-[11px] text-taupe truncate">
+                  ${track.artist}
+                </p>
+              </div>
+            </div>
+            <span class="text-[10px] font-medium text-taupe tabular-nums shrink-0">
+              ${formatTime(track.duration || 0)}
+            </span>
+          `;
+
+          li.addEventListener("click", () => {
+            loadAndPlayTrack(idx, true, "Selected Track");
+          });
+
+          playlistList.appendChild(li);
+        });
+
+        trackCountBadge.textContent = visibleCount;
+      }
+
+      // =====================================================================
+      // LIVE SUBTLE VISUALIZER ANIMATION LOOP
+      // =====================================================================
+      let visPhase = 0;
+      function animateVisualizer() {
+        visPhase += 0.035;
+        if (analyser && isPlaying) analyser.getByteFrequencyData(analyserData);
+        let energy = 0;
+        if (analyserData && isPlaying) energy = analyserData.reduce((a,v)=>a+v,0)/(analyserData.length*255);
+        VIS_BARS.forEach((bar,i)=>{
+          if(isPlaying){
+            const bin=analyserData?analyserData[Math.min(analyserData.length-1,Math.floor(i/VIS_BARS.length*analyserData.length*1.8))]/255:0;
+            const wave=Math.sin(visPhase*3.2+i*.48)*.5+.5;
+            const flutter=Math.cos(visPhase*4.4-i*.31)*.5+.5;
+            bar.style.height=`${3+Math.round((bin*.72+wave*.18+flutter*.10)*(10+energy*18))}px`;
+            bar.style.opacity=String(.58+Math.min(energy,.42));
+          }else{bar.style.height="3px";bar.style.opacity=".55";}
+        });
+        if(vinylAura)vinylAura.style.opacity=isPlaying?String(.28+energy*.72):".35";
+        requestAnimationFrame(animateVisualizer);
+      }
+      requestAnimationFrame(animateVisualizer);
+
+      // =====================================================================
+      // EVENT LISTENERS: CONTROLS, SCRUBBER, VOLUME, FOLDER LOADER & KEYBINDS
+      // =====================================================================
+      playPauseBtn.addEventListener("click", togglePlayPause);
+      dockPlayPauseBtn.addEventListener("click", togglePlayPause);
+      vinylDisc.addEventListener("click", togglePlayPause);
+
+      nextBtn.addEventListener("click", () => playNext(true));
+      dockNextBtn.addEventListener("click", () => playNext(true));
+      prevBtn.addEventListener("click", playPrev);
+      dockPrevBtn.addEventListener("click", playPrev);
+
+      collapseBtn.addEventListener("click", () => setCollapsed(true));
+      expandBtn.addEventListener("click", () => setCollapsed(false));
+      dockDiscBtn.addEventListener("click", () => setCollapsed(false));
+      dockInfoArea.addEventListener("click", () => setCollapsed(false));
+
+      // Shuffle Toggle
+      shuffleBtn.addEventListener("click", () => {
+        isShuffle = !isShuffle;
+        shuffleBtn.classList.toggle("text-espresso", isShuffle);
+        shuffleBtn.classList.toggle("text-taupe", !isShuffle);
+        shuffleDot.classList.toggle("hidden", !isShuffle);
+      });
+
+      // Repeat Cycle: All -> One -> Off
+      repeatBtn.addEventListener("click", () => {
+        if (repeatMode === "all") repeatMode = "one";
+        else if (repeatMode === "one") repeatMode = "off";
+        else repeatMode = "all";
+
+        repeatBtn.classList.toggle("text-espresso", repeatMode !== "off");
+        repeatBtn.classList.toggle("text-taupe", repeatMode === "off");
+        repeatDot.classList.toggle("hidden", repeatMode === "off");
+        repeatOneBadge.classList.toggle("hidden", repeatMode !== "one");
+      });
+
+      // Scrubber
+      seekSlider.addEventListener("input", (e) => {
+        const pct = parseFloat(e.target.value);
+        const dur = useSynthFallback ? (tracks[currentIndex]?.duration || 195) : (audioEl.duration || 0);
+        if (dur > 0) {
+          seekToSeconds((pct / 100) * dur);
+        }
+      });
+
+      // Volume & Mute
+      function setVolume(val) {
+        masterVolume = Math.max(0, Math.min(1, val));
+        isMuted = masterVolume === 0;
+        volumeSlider.value = masterVolume;
+        volumeFill.style.width = `${masterVolume * 100}%`;
+        volHighIcon.classList.toggle("hidden", isMuted);
+        volMuteIcon.classList.toggle("hidden", !isMuted);
+
+        if (useSynthFallback && synthMasterGain && audioCtx) {
+          synthMasterGain.gain.setTargetAtTime(isMuted ? 0 : masterVolume * 0.24, audioCtx.currentTime, 0.03);
+        } else {
+          audioEl.volume = isMuted ? 0 : masterVolume;
+        }
+      }
+
+      volumeSlider.addEventListener("input", (e) => setVolume(parseFloat(e.target.value)));
+
+      muteBtn.addEventListener("click", () => {
+        if (isMuted) {
+          setVolume(masterVolume > 0 ? masterVolume : 0.75);
+        } else {
+          isMuted = true;
+          volumeFill.style.width = "0%";
+          volHighIcon.classList.add("hidden");
+          volMuteIcon.classList.remove("hidden");
+          if (useSynthFallback && synthMasterGain && audioCtx) {
+            synthMasterGain.gain.setTargetAtTime(0, audioCtx.currentTime, 0.03);
+          } else {
+            audioEl.volume = 0;
+          }
+        }
+      });
+
+      // Playlist Drawer Toggle & Filter
+      playlistToggleBtn.addEventListener("click", () => {
+        isPlaylistOpen = !isPlaylistOpen;
+        playlistToggleBtn.setAttribute("aria-expanded", String(isPlaylistOpen));
+        playlistDrawer.style.maxHeight = isPlaylistOpen ? "310px" : "0px";
+        playlistDrawer.style.opacity = isPlaylistOpen ? "1" : "0";
+        playlistDrawer.style.marginTop = isPlaylistOpen ? "1rem" : "0";
+        playlistDrawer.style.paddingTop = isPlaylistOpen ? "0.75rem" : "0";
+      });
+
+      searchInput.addEventListener("input", (e) => renderPlaylist(e.target.value));
+
+      // Local Folder / .m4a File Loader
+      folderInput.addEventListener("change", (e) => {
+        const files = Array.from(e.target.files || [])
+          .filter((f) => /\.(m4a|mp3|ogg|wav|aac)$/i.test(f.name))
+          .sort((a, b) => a.name.localeCompare(b.name));
+
+        if (files.length === 0) return;
+
+        tracks = files.map((file) => {
+          const meta = parseFilenameToMeta(file.name);
+          return {
+            artist: meta.artist,
+            title: meta.title,
+            file: file.name,
+            objectUrl: URL.createObjectURL(file),
+            duration: 0,
+          };
+        });
+
+        currentIndex = 0;
+        renderPlaylist("");
+        loadAndPlayTrack(0, true, "Loaded Local Folder");
+      });
+
+      // HTML5 Audio Metadata & Progress Events
+      audioEl.addEventListener("loadedmetadata", () => {
+        if (Number.isFinite(audioEl.duration)) {
+          tracks[currentIndex].duration = audioEl.duration;
+          durationTimeEl.textContent = formatTime(audioEl.duration);
+          renderPlaylist(searchInput.value);
+        }
+      });
+
+      audioEl.addEventListener("timeupdate", () => {
+        if (!useSynthFallback) {
+          updateProgressUI(audioEl.currentTime, audioEl.duration || tracks[currentIndex]?.duration || 0);
+        }
+      });
+
+      audioEl.addEventListener("ended", handleTrackEnded);
+
+      // =====================================================================
+      // STANDARD & TURNTABLE KEYBOARD SHORTCUTS
+      // =====================================================================
+      document.addEventListener("keydown", (e) => {
+        // Ignore shortcuts while typing in the search bar
+        if (document.activeElement === searchInput) {
+          if (e.key === "Escape") searchInput.blur();
+          return;
+        }
+
+        switch (e.code) {
+          case "Space":
+            e.preventDefault();
+            togglePlayPause();
+            break;
+          case "ArrowRight":
+            e.preventDefault();
+            if (e.shiftKey) {
+              const cur = useSynthFallback ? synthElapsed : audioEl.currentTime;
+              seekToSeconds(cur + 5);
+            } else {
+              playNext(true);
+            }
+            break;
+          case "ArrowLeft":
+            e.preventDefault();
+            if (e.shiftKey) {
+              const cur = useSynthFallback ? synthElapsed : audioEl.currentTime;
+              seekToSeconds(cur - 5);
+            } else {
+              playPrev();
+            }
+            break;
+          case "ArrowUp":
+            e.preventDefault();
+            setVolume(masterVolume + 0.06);
+            break;
+          case "ArrowDown":
+            e.preventDefault();
+            setVolume(masterVolume - 0.06);
+            break;
+          case "KeyM":
+            muteBtn.click();
+            break;
+          case "KeyS":
+            shuffleBtn.click();
+            break;
+          case "KeyR":
+            repeatBtn.click();
+            break;
+          case "KeyC":
+            setCollapsed(!isCollapsed);
+            break;
+          case "KeyL":
+            if (isCollapsed) setCollapsed(false);
+            playlistToggleBtn.click();
+            break;
+          case "Escape":
+            if (!isCollapsed) setCollapsed(true);
+            break;
+          default:
+            // Keys 1-9 jump directly to tracks 1-9
+            if (e.code.startsWith("Digit")) {
+              const num = parseInt(e.code.replace("Digit", ""), 10);
+              if (num >= 1 && num <= 9 && num <= tracks.length) {
+                loadAndPlayTrack(num - 1, true, `Track 0${num}`);
+              }
+            }
+            break;
+        }
+      });
+
+      // Initialize UI
+      repeatBtn.classList.add("text-espresso");
+      repeatDot.classList.remove("hidden");
+      updateTrackMetadataUI(tracks[0]);
+      renderPlaylist();
+    })();
+  </script>
+</body>
+</html>

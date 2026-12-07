@@ -1,5 +1,5 @@
 /* =========================================================
-   TRINITY · 08.12.2026 · with love from Ayanda
+   TRINITY · SWEET 19 · 08.12.2026 · with love from Ayanda
    Pure vanilla. No frameworks.
    ========================================================= */
 (() => {
@@ -57,7 +57,24 @@
       'TikSnap-xennzv1-7678030511301840159.mp4',
       'TikSnap-yktvrylee-7657433023159291167.mp4'
     ],
-    candles: 8
+    candles: 19,
+
+    /* The scroll palette. Each [data-mood] section blends into the next. */
+    moods: [
+      { name: 'A night made for you',          bg: '#140E22', bg2: '#1F1633', ink: '#F4ECFF', muted: '#B6A8CF', gold: '#F1C27D', gold2: '#E3A962', rose: '#C9A7FF', rose2: '#8B6BD6', glass: 'rgba(34,24,52,.52)', line: 'rgba(241,194,125,.24)', petals: .35 },
+      { name: 'There is something about you…', bg: '#1D1129', bg2: '#2D1A3D', ink: '#FAEEFB', muted: '#C8B0D0', gold: '#F2C6A0', gold2: '#E2A57E', rose: '#E7A9DA', rose2: '#A86BBA', glass: 'rgba(46,26,60,.5)',  line: 'rgba(242,198,160,.26)', petals: .6 },
+      { name: 'A collection of moments',       bg: '#24132B', bg2: '#3A1E3A', ink: '#FFF0F4', muted: '#D4B2C2', gold: '#EBB993', gold2: '#D89A72', rose: '#F4A9C2', rose2: '#C26C90', glass: 'rgba(58,30,58,.5)',  line: 'rgba(235,185,147,.28)', petals: .75 },
+      { name: "And then there's you",          bg: '#2A1421', bg2: '#432232', ink: '#FFF4EF', muted: '#DEB8BC', gold: '#F2D3A8', gold2: '#DDB383', rose: '#F0A4B2', rose2: '#BA667C', glass: 'rgba(67,34,50,.5)',  line: 'rgba(242,211,168,.3)',  petals: 1 },
+      { name: 'Someday, hopefully',            bg: '#190F25', bg2: '#2B1A38', ink: '#F7EEFF', muted: '#C3B1D4', gold: '#F3DAA8', gold2: '#DDBC84', rose: '#DCA9EC', rose2: '#9F73CB', glass: 'rgba(43,26,56,.52)', line: 'rgba(243,218,168,.26)', petals: .7 }
+    ],
+
+    moments: {
+      captions: ['midnight moods', 'soft hours', 'golden light', 'a little bit of magic', 'the kind of love in films', 'far away, but close', 'slow dancing energy', 'us, someday'],
+      notes: [
+        { q: "I wonder how many adventures we haven't even imagined yet.", s: 'a thought, somewhere past midnight' },
+        { q: 'Every one of these made me think of you. A few of them made me think of us.', s: 'from A.' }
+      ]
+    }
   };
 
   /* ---------------- HELPERS ---------------- */
@@ -73,21 +90,115 @@
   const clipSrc = (f) => CONFIG.clipsDir + encodeURIComponent(f);
   const vibrate = (p) => { try { navigator.vibrate && navigator.vibrate(p); } catch (_) {} };
 
-  /* ---------------- AMBIENT MOTES ---------------- */
-  (function motes() {
-    if (reduceMotion) return;
-    const host = $('#motes');
-    const n = window.innerWidth < 640 ? 14 : 22;
-    const frag = document.createDocumentFragment();
-    for (let i = 0; i < n; i++) {
-      const m = document.createElement('span');
-      m.className = 'mote';
-      m.style.cssText = `--x:${(Math.random() * 100).toFixed(1)}%;--s:${(3 + Math.random() * 6).toFixed(1)}px;` +
-        `--t:${(14 + Math.random() * 16).toFixed(1)}s;--d:${(-Math.random() * 30).toFixed(1)}s;` +
-        `--dx:${((Math.random() - .5) * 120).toFixed(0)}px;--o:${(.4 + Math.random() * .5).toFixed(2)}`;
-      frag.appendChild(m);
+  /* =========================================================
+     ATMOSPHERE · petals, floating lights, sparkles (one canvas)
+     ========================================================= */
+  const Atmos = (() => {
+    const cv = $('#atmos');
+    const noop = { setMode() {}, setPetals() {} };
+    if (!cv || reduceMotion || !cv.getContext) return noop;
+    const ctx = cv.getContext('2d');
+    const small = window.innerWidth < 640;
+    const low = (navigator.hardwareConcurrency || 4) <= 4 || (navigator.deviceMemory || 4) <= 2;
+    const k = low ? 0.65 : 1;
+    let W = 0, H = 0, dpr = 1, mode = 'night', petalAmt = 0, petalTarget = 0, raf = 0, last = 0, t = 0;
+
+    const sprite = (sz, draw) => { const c = document.createElement('canvas'); c.width = c.height = sz; draw(c.getContext('2d'), sz); return c; };
+    const PETAL_COLS = [['#FFE0EA', '#F4A9C2'], ['#F9C9DC', '#DC8BB8'], ['#EBDCFF', '#B892FF'], ['#DCC0F7', '#9E73D6'], ['#FFD9E4', '#E99AB8'], ['#F3E3FF', '#C9A7FF']];
+    const petalSprites = PETAL_COLS.map(([c1, c2]) => sprite(64, (g, s) => {
+      const gr = g.createLinearGradient(0, 0, s, s); gr.addColorStop(0, c1); gr.addColorStop(1, c2);
+      g.fillStyle = gr; g.beginPath(); g.moveTo(s / 2, s * .04);
+      g.bezierCurveTo(s * .98, s * .26, s * .84, s * .8, s / 2, s * .97);
+      g.bezierCurveTo(s * .16, s * .8, s * .02, s * .26, s / 2, s * .04); g.fill();
+      g.globalAlpha = .4; g.strokeStyle = '#fff'; g.lineWidth = 1.2; g.beginPath();
+      g.moveTo(s / 2, s * .16); g.quadraticCurveTo(s * .56, s * .52, s / 2, s * .88); g.stroke();
+    }));
+    const glow = (r, gg, b) => sprite(64, (g, s) => {
+      const rg = g.createRadialGradient(s / 2, s / 2, 0, s / 2, s / 2, s / 2);
+      rg.addColorStop(0, `rgba(${r},${gg},${b},1)`); rg.addColorStop(.3, `rgba(${r},${gg},${b},.4)`); rg.addColorStop(1, `rgba(${r},${gg},${b},0)`);
+      g.fillStyle = rg; g.fillRect(0, 0, s, s);
+    });
+    const lightSprites = [glow(255, 226, 180), glow(222, 196, 255), glow(255, 196, 218)];
+    const star = sprite(32, (g, s) => {
+      const c = s / 2; g.fillStyle = '#fff'; g.beginPath(); g.moveTo(c, 0);
+      g.quadraticCurveTo(c, c, s, c); g.quadraticCurveTo(c, c, c, s); g.quadraticCurveTo(c, c, 0, c); g.quadraticCurveTo(c, c, c, 0); g.fill();
+    });
+
+    const rnd = (a, b) => a + Math.random() * (b - a);
+    const nP = Math.round((small ? 18 : 32) * k), nL = Math.round((small ? 9 : 15) * k), nS = Math.round((small ? 18 : 30) * k);
+    const petals = [], lights = [], stars = [];
+    const newPetal = (p, top) => Object.assign(p, {
+      x: rnd(-20, W + 20), y: top ? rnd(-H, -20) : rnd(-20, H), s: rnd(10, small ? 18 : 22), vy: rnd(22, 48), sway: rnd(14, 36),
+      ph: rnd(0, 6.28), sp: rnd(.6, 1.4), rot: rnd(0, 6.28), vr: rnd(-.9, .9), flip: rnd(0, 6.28), fs: rnd(1, 2.4),
+      img: petalSprites[(Math.random() * petalSprites.length) | 0], a: rnd(.55, .9), on: false
+    });
+    const newLight = (l, bottom) => Object.assign(l, {
+      x: rnd(0, W), y: bottom ? H + rnd(20, 120) : rnd(0, H), s: rnd(18, small ? 54 : 80), vy: rnd(6, 16), dx: rnd(-6, 6),
+      ph: rnd(0, 6.28), sp: rnd(.4, 1), a: rnd(.16, .42), img: lightSprites[(Math.random() * lightSprites.length) | 0]
+    });
+    const newStar = (st) => Object.assign(st, { x: rnd(0, W), y: rnd(0, H), s: rnd(5, 11), ph: rnd(0, 6.28), sp: rnd(.6, 1.8), a: rnd(.5, 1) });
+
+    function size() {
+      dpr = Math.min(window.devicePixelRatio || 1, small ? 1.5 : 1.75);
+      W = window.innerWidth; H = window.innerHeight;
+      cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
     }
-    host.appendChild(frag);
+    size();
+    for (let i = 0; i < nP; i++) petals.push(newPetal({}, false));
+    for (let i = 0; i < nL; i++) lights.push(newLight({}, false));
+    for (let i = 0; i < nS; i++) stars.push(newStar({}));
+    let rT = 0;
+    window.addEventListener('resize', () => { clearTimeout(rT); rT = setTimeout(() => { const ow = W, oh = H; size(); if (Math.abs(ow - W) > 80) stars.forEach(newStar); if (oh !== H) {} }, 150); }, { passive: true });
+
+    function frame(now) {
+      raf = requestAnimationFrame(frame);
+      const dt = Math.min(.05, (now - (last || now)) / 1000);
+      if (now - last < 15) return; // ~60fps cap
+      last = now; t += dt;
+      petalAmt += (petalTarget - petalAmt) * Math.min(1, dt * 1.5);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.clearRect(0, 0, W, H);
+
+      // floating lights
+      ctx.globalCompositeOperation = 'lighter';
+      for (const l of lights) {
+        l.y -= l.vy * dt; l.x += l.dx * dt; l.ph += l.sp * dt;
+        if (l.y < -l.s * 2) newLight(l, true);
+        ctx.globalAlpha = l.a * (.65 + .35 * Math.sin(l.ph));
+        ctx.drawImage(l.img, l.x - l.s, l.y - l.s, l.s * 2, l.s * 2);
+      }
+      // sparkles
+      for (const st of stars) {
+        st.ph += st.sp * dt;
+        const v = Math.sin(st.ph); if (v <= .2) continue;
+        const a = Math.pow((v - .2) / .8, 3) * st.a; const sz = st.s * (.6 + .4 * a);
+        ctx.globalAlpha = a; ctx.drawImage(star, st.x - sz / 2, st.y - sz / 2, sz, sz);
+      }
+      ctx.globalCompositeOperation = 'source-over';
+      // petals
+      const active = Math.round(nP * petalAmt);
+      for (let i = 0; i < nP; i++) {
+        const p = petals[i];
+        if (i >= active && !p.on) continue;
+        if (!p.on) { newPetal(p, true); p.on = true; }
+        p.ph += p.sp * dt; p.flip += p.fs * dt; p.rot += p.vr * dt;
+        p.y += p.vy * dt; p.x += Math.sin(p.ph) * p.sway * dt + 6 * dt;
+        if (p.y > H + 30) { if (i >= active) { p.on = false; continue; } newPetal(p, true); }
+        const fx = Math.cos(p.flip);
+        ctx.globalAlpha = p.a;
+        ctx.setTransform(dpr * fx * Math.cos(p.rot), dpr * fx * Math.sin(p.rot), -dpr * Math.sin(p.rot), dpr * Math.cos(p.rot), p.x * dpr, p.y * dpr);
+        ctx.drawImage(p.img, -p.s / 2, -p.s * .6, p.s, p.s * 1.2);
+      }
+      ctx.globalAlpha = 1;
+    }
+    const start = () => { if (!raf && mode !== 'off' && !document.hidden) { last = 0; raf = requestAnimationFrame(frame); } };
+    const stop = () => { cancelAnimationFrame(raf); raf = 0; };
+    document.addEventListener('visibilitychange', () => (document.hidden ? stop() : start()));
+    start();
+    return {
+      setMode(m) { mode = m; if (m === 'off') { stop(); ctx.clearRect(0, 0, cv.width, cv.height); } else { if (m === 'night') petalTarget = 0; start(); } },
+      setPetals(v) { petalTarget = v; }
+    };
   })();
 
   /* =========================================================
@@ -96,7 +207,7 @@
   const audio = $('#audio');
   const Music = {
     list: [], order: [], pos: -1, shuffle: true, started: false, ready: null, errors: 0,
-    baseVol: 0.8, fadeRaf: 0, ducked: false,
+    baseVol: 0.8, fadeRaf: 0, ducked: false, soft: false,
 
     parse(file) {
       let name = file.split('/').pop();
@@ -194,7 +305,8 @@
       UI.setTrack(t);
     },
 
-    targetVol() { return this.ducked ? this.baseVol * 0.12 : this.baseVol; },
+    targetVol() { return this.baseVol * (this.ducked ? 0.12 : this.soft ? 0.5 : 1); },
+    setSoft(on) { if (this.soft === on) return; this.soft = on; if (this.started && !audio.paused) this.fadeTo(this.targetVol(), 2200); },
 
     fadeTo(to, ms) {
       cancelAnimationFrame(this.fadeRaf);
@@ -265,7 +377,7 @@
       $$('#tracklist li').forEach((li) => li.classList.toggle('current', +li.dataset.i === Music.order[Music.pos]));
       if ('mediaSession' in navigator) {
         try {
-          navigator.mediaSession.metadata = new MediaMetadata({ title: t.title, artist: t.artist, album: 'For Trinity · 08.12.2026' });
+          navigator.mediaSession.metadata = new MediaMetadata({ title: t.title, artist: t.artist, album: 'Sweet 19 · For Trinity · 08.12.2026' });
           navigator.mediaSession.setActionHandler('nexttrack', () => Music.next());
           navigator.mediaSession.setActionHandler('previoustrack', () => Music.prev());
           navigator.mediaSession.setActionHandler('play', () => Music.toggle());
@@ -416,6 +528,7 @@
     if (State.phase === 'cinema' || State.phase === 'site') return;
     State.phase = 'cinema';
     $('#gate').classList.add('leaving');
+    setTimeout(() => Atmos.setMode('off'), 1200);
     setTimeout(() => { $('#gate').hidden = true; }, 1200);
 
     const w = window.innerWidth, h = window.innerHeight;
@@ -486,8 +599,8 @@
   function enterSite() {
     if (State.phase === 'site') return;
     State.phase = 'site';
-    body.classList.add('bloom');
-    $('meta[name="theme-color"]').setAttribute('content', '#FDF4F6');
+    body.classList.add('bloom', 'live-palette');
+    Atmos.setMode('bloom');
     cinema.classList.add('leaving');
     const site = $('#site');
     site.hidden = false;
@@ -504,7 +617,7 @@
   let siteReady = false;
   function initSite() {
     if (siteReady) return; siteReady = true;
-    initReveal(); initScroll(); initHeroClip(); initPostcards(); initReel(); initLetter(); initCake();
+    initMoments(); initReel(); initReveal(); initScroll(); initPalette(); initSoftMusic(); initHeroClip(); initPostcards(); initLetter(); initSomeday(); initCake();
   }
 
   /* Reveal on scroll */
@@ -532,9 +645,149 @@
       const y = window.scrollY, max = document.documentElement.scrollHeight - window.innerHeight;
       nav.classList.toggle('scrolled', y > 30);
       bar.style.transform = `scaleX(${max > 0 ? y / max : 0})`;
+      paletteUpdate();
     };
     window.addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(update); } }, { passive: true });
     update();
+  }
+
+  /* =========================================================
+     SCROLL PALETTE · the colours drift as she scrolls
+     ========================================================= */
+  const hexRgba = (c) => {
+    if (c[0] === '#') { const n = parseInt(c.slice(1), 16); return [(n >> 16) & 255, (n >> 8) & 255, n & 255, 1]; }
+    const m = c.match(/[\d.]+/g).map(Number); return [m[0], m[1], m[2], m[3] == null ? 1 : m[3]];
+  };
+  const PAL_KEYS = [['bg', '--bg'], ['bg2', '--bg-2'], ['ink', '--ink'], ['muted', '--muted'], ['gold', '--gold'], ['gold2', '--gold-2'], ['rose', '--rose'], ['rose2', '--rose-2'], ['glass', '--glass'], ['line', '--line']];
+  const MOODS = CONFIG.moods.map((m) => { const o = { name: m.name, petals: m.petals }; PAL_KEYS.forEach(([k]) => { o[k] = hexRgba(m[k]); }); return o; });
+  const mixC = (a, b, t) => { const r = a.map((v, i) => v + (b[i] - v) * t); return `rgba(${r[0] | 0},${r[1] | 0},${r[2] | 0},${+r[3].toFixed(3)})`; };
+  const toHex = (c) => '#' + c.slice(0, 3).map((v) => Math.round(v).toString(16).padStart(2, '0')).join('');
+
+  let paletteUpdate = () => {};
+  function initPalette() {
+    const secs = $$('[data-mood]');
+    const meta = $('meta[name="theme-color"]');
+    const chip = $('#navMood'), chipNo = $('#navMoodNo'), chipName = $('#navMoodName');
+    const hero19 = $('.hero-19');
+    let lastKey = '', lastMood = -1, metaT = 0;
+    paletteUpdate = () => {
+      const anchor = window.innerHeight * 0.55;
+      let i = -1; const centers = [];
+      for (let j = 0; j < secs.length; j++) {
+        const r = secs[j].getBoundingClientRect();
+        centers.push(r.top + r.height / 2);
+        if (centers[j] <= anchor) i = j;
+      }
+      let a, b, t;
+      if (i < 0) { a = b = +secs[0].dataset.mood; t = 0; }
+      else if (i >= secs.length - 1) { a = b = +secs[secs.length - 1].dataset.mood; t = 0; }
+      else { a = +secs[i].dataset.mood; b = +secs[i + 1].dataset.mood; t = clamp((anchor - centers[i]) / (centers[i + 1] - centers[i]), 0, 1); }
+      if (a === b) t = 0;
+      t = t * t * (3 - 2 * t);
+      const tq = Math.round(t * 48) / 48;
+      const key = a + '|' + b + '|' + tq;
+      if (hero19 && window.scrollY < window.innerHeight * 1.2) hero19.style.setProperty('--hy', (window.scrollY * 0.25).toFixed(1));
+      if (key === lastKey) return;
+      lastKey = key;
+      const A = MOODS[a], B = MOODS[b];
+      PAL_KEYS.forEach(([k, v]) => body.style.setProperty(v, mixC(A[k], B[k], tq)));
+      Atmos.setPetals(A.petals + (B.petals - A.petals) * tq);
+      clearTimeout(metaT);
+      metaT = setTimeout(() => meta.setAttribute('content', toHex(A.bg.map((v, n) => v + (B.bg[n] - v) * tq))), 120);
+      const dom = tq < .5 ? a : b;
+      if (dom !== lastMood) {
+        const first = lastMood === -1; lastMood = dom;
+        const set = () => { chipNo.textContent = pad(dom + 1); chipName.textContent = MOODS[dom].name; chip.classList.remove('swap'); };
+        if (first) set(); else { chip.classList.add('swap'); setTimeout(set, 260); }
+      }
+    };
+    paletteUpdate();
+    window.addEventListener('resize', () => { paletteUpdate(); }, { passive: true });
+  }
+
+  /* The music softens in the romantic chapter */
+  function initSoftMusic() {
+    const us = $('#us');
+    if (!us || !('IntersectionObserver' in window)) return;
+    new IntersectionObserver(([en]) => Music.setSoft(en.isIntersecting), { threshold: 0.2 }).observe(us);
+  }
+
+  /* Lazy load + visible-only autoplay for any clip cards */
+  function lazyClips(cards, playRatio) {
+    if (!('IntersectionObserver' in window)) return;
+    const loader = new IntersectionObserver((entries) => {
+      entries.forEach((en) => {
+        if (!en.isIntersecting) return;
+        const v = $('video', en.target);
+        if (!v.src) {
+          v.preload = 'metadata';
+          v.src = v.dataset.src + '#t=0.1';
+          v.addEventListener('loadeddata', () => v.classList.add('ready'), { once: true });
+        }
+        loader.unobserve(en.target);
+      });
+    }, { root: null, rootMargin: '300px 400px' });
+    const player = new IntersectionObserver((entries) => {
+      entries.forEach((en) => {
+        const v = $('video', en.target);
+        if (en.intersectionRatio >= playRatio && v.src) { const p = v.play(); p && p.catch && p.catch(() => {}); }
+        else v.pause();
+      });
+    }, { threshold: [0, playRatio, 1] });
+    cards.forEach((c) => { loader.observe(c); player.observe(c); });
+  }
+
+  /* 03 · A collection of moments: staggered clip cards with notes between */
+  function initMoments() {
+    const flow = $('#momentsFlow');
+    if (!flow) return;
+    const caps = CONFIG.moments.captions, notes = CONFIG.moments.notes;
+    const rows = [[0, 1], [2, 3, 4], [5, 6, 7]].map((r) => r.filter((i) => i < reelOrder.length)).filter((r) => r.length);
+    const cards = [];
+    rows.forEach((r, ri) => {
+      const row = document.createElement('div');
+      row.className = 'm-row' + (r.length === 3 ? ' three' : '');
+      r.forEach((i) => {
+        const b = document.createElement('button');
+        b.type = 'button'; b.className = 'm-card reveal';
+        b.setAttribute('aria-label', `Watch moment ${i + 1}: ${caps[i] || ''}`);
+        b.innerHTML = `<span class="m-frame"><video muted playsinline loop preload="none"></video><span class="m-no">Nº ${pad(i + 1)}</span><span class="clip-play" aria-hidden="true"><svg><use href="#i-play"/></svg></span></span><span class="m-cap"></span>`;
+        $('.m-cap', b).textContent = caps[i] || '';
+        const v = $('video', b); v.muted = true; v.dataset.src = clipSrc(reelOrder[i]);
+        b.addEventListener('click', () => openLightbox(i));
+        row.appendChild(b); cards.push(b);
+      });
+      flow.appendChild(row);
+      const n = notes[ri];
+      if (n && ri < rows.length - 1) {
+        const note = document.createElement('div');
+        note.className = 'm-note reveal';
+        note.innerHTML = '<p></p><span></span>';
+        $('p', note).textContent = `“${n.q}”`; $('span', note).textContent = n.s;
+        flow.appendChild(note);
+      }
+    });
+    lazyClips(cards, 0.6);
+  }
+
+  /* The someday list */
+  function initSomeday() {
+    const btns = $$('#somedayList button'), msg = $('#somedayMsg');
+    if (!btns.length) return;
+    const base = msg.textContent;
+    btns.forEach((b) => b.addEventListener('click', () => {
+      const on = b.getAttribute('aria-pressed') !== 'true';
+      b.setAttribute('aria-pressed', String(on));
+      vibrate(on ? 12 : 6);
+      const n = btns.filter((x) => x.getAttribute('aria-pressed') === 'true').length;
+      msg.classList.toggle('done', n === btns.length);
+      if (n === btns.length) {
+        msg.textContent = "Then it's a plan. Someday, hopefully. ♡";
+        const r = msg.getBoundingClientRect();
+        burst(70, 0.5, clamp((r.top + r.height / 2) / window.innerHeight, 0.1, 0.9), true);
+        vibrate([20, 50, 30]);
+      } else msg.textContent = n ? `${n} of ${btns.length} saved for someday ♡` : base;
+    }));
   }
 
   /* Hero arch clip */
@@ -579,28 +832,7 @@
     $('#reelCount').textContent = `${reelOrder.length} little films · swipe to wander →`;
 
     // Lazy load near the viewport; autoplay muted only while mostly visible.
-    if ('IntersectionObserver' in window) {
-      const loader = new IntersectionObserver((entries) => {
-        entries.forEach((en) => {
-          if (!en.isIntersecting) return;
-          const v = $('video', en.target);
-          if (!v.src) {
-            v.preload = 'metadata';
-            v.src = v.dataset.src + '#t=0.1';
-            v.addEventListener('loadeddata', () => v.classList.add('ready'), { once: true });
-          }
-          loader.unobserve(en.target);
-        });
-      }, { root: null, rootMargin: '200px 400px' });
-      const player = new IntersectionObserver((entries) => {
-        entries.forEach((en) => {
-          const v = $('video', en.target);
-          if (en.intersectionRatio > 0.7 && v.src) { const p = v.play(); p && p.catch && p.catch(() => {}); }
-          else v.pause();
-        });
-      }, { threshold: [0, 0.7, 1] });
-      $$('.clip', reel).forEach((c) => { loader.observe(c); player.observe(c); });
-    }
+    lazyClips($$('.clip', reel), 0.7);
 
     const by = () => Math.round(reel.clientWidth * 0.8);
     $('#reelPrev').addEventListener('click', () => reel.scrollBy({ left: -by(), behavior: 'smooth' }));
@@ -687,6 +919,8 @@
     for (let i = 0; i < CONFIG.candles; i++) {
       const c = document.createElement('button');
       c.type = 'button'; c.className = 'candle';
+      const n = CONFIG.candles - 1 || 1;
+      c.style.setProperty('--h', Math.round(14 * Math.sin(Math.PI * i / n) + (i % 2 ? 0 : 7)) + 'px');
       c.setAttribute('aria-label', `Blow out candle ${i + 1}`);
       c.innerHTML = '<span class="flame"></span><span class="smoke"></span><span class="candle-stick"></span>';
       c.addEventListener('click', () => blow(c));
@@ -695,7 +929,7 @@
     litCount = CONFIG.candles;
     $('#blowAll').addEventListener('click', () => {
       if (!litCount) return relight();
-      $$('.candle:not(.out)').forEach((c, i) => setTimeout(() => blow(c), i * 120));
+      $$('.candle:not(.out)').forEach((c, i) => setTimeout(() => blow(c), i * 70));
     });
     $('#micBlow').addEventListener('click', micBlow);
   }
@@ -709,7 +943,7 @@
   }
   function wishDone() {
     const msg = $('#cakeMsg');
-    msg.textContent = 'Your wish is on its way, Trinity ♡';
+    msg.textContent = 'Nineteen candles, one wish. It’s on its way, Trinity ♡';
     msg.classList.add('done');
     $('#blowAll').innerHTML = 'Light them again <svg><use href="#i-spark"/></svg>';
     stopMic();
@@ -743,7 +977,7 @@
         an.getByteFrequencyData(data);
         let low = 0; for (let i = 1; i < 24; i++) low += data[i];
         low /= 23;
-        if (low > 150) { streak++; if (streak % 6 === 0) { const c = $('.candle:not(.out)'); c && blow(c); } } else streak = 0;
+        if (low > 150) { streak++; if (streak % 4 === 0) { $$('.candle:not(.out)').slice(0, 2).forEach(blow); } } else streak = 0;
         if (micStream) micRaf = requestAnimationFrame(loop);
       };
       loop();
@@ -769,7 +1003,7 @@
   function burst(n, x = 0.5, y = 0.5, hearts = false) {
     if (reduceMotion) return;
     const bloom = body.classList.contains('bloom');
-    const cols = bloom ? ['#C97B8B', '#F7DCE2', '#C6A87C', '#E8A9B7', '#FFFFFF', '#A85A6C'] : ['#F3B562', '#B892FF', '#E69D45', '#FFE3B8', '#7E57C2'];
+    const cols = bloom ? ['#F4A9C2', '#E3CCFF', '#F1C27D', '#C9A7FF', '#FFFFFF', '#EFA0C0', '#F3DAA8'] : ['#F3B562', '#B892FF', '#E69D45', '#FFE3B8', '#7E57C2'];
     for (let i = 0; i < n; i++) {
       const a = Math.random() * Math.PI * 2, sp = 4 + Math.random() * 9;
       parts.push({
@@ -804,6 +1038,6 @@
 
   /* Pause background media when the tab hides (battery), music keeps going */
   document.addEventListener('visibilitychange', () => {
-    if (document.hidden) $$('.clip video, #heroClip').forEach((v) => v.pause());
+    if (document.hidden) $$('.clip video, .m-card video, #heroClip').forEach((v) => v.pause());
   });
 })();
